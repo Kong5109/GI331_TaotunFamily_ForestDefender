@@ -8,9 +8,13 @@ public class UnityClassTemplate : MonoBehaviour
 {
     #region Variables & Properties
     // ---------------------------------------------------------
-    // 1. Properties: เน้นใช้ Public Property เป็นหลักในการเข้าถึงภายนอก
+    // 1. Properties: ใช้ [field: SerializeField] กับ Public Properties
     // ---------------------------------------------------------
-    public float MoveSpeed { get; private set; }
+    [field: Header("Configuration")]
+    [field: SerializeField] public float MoveSpeed { get; private set; } = 5.0f;
+    [field: SerializeField] public int MaxHealth { get; private set; } = 100;
+
+    // Runtime Properties
     public int CurrentHealth { get; private set; }
     public bool IsAlive => CurrentHealth > ZeroHealthValue;
 
@@ -19,13 +23,6 @@ public class UnityClassTemplate : MonoBehaviour
     // ---------------------------------------------------------
     private const int ZeroHealthValue = 0;
     private const float MinDeltaTimeThreshold = 0.0001f;
-
-    // ---------------------------------------------------------
-    // 3. Serialized Backing Fields: สำหรับปรับแต่งค่าผ่าน Inspector
-    // ---------------------------------------------------------
-    [Header("Configuration")]
-    [SerializeField] private float defaultMoveSpeed = 5.0f;
-    [SerializeField] private int maxHealth = 100;
     #endregion
 
     #region Unity Lifecycle Methods
@@ -36,8 +33,7 @@ public class UnityClassTemplate : MonoBehaviour
     private void Awake()
     {
         // 1. Awake: กำหนดค่าเริ่มต้นภายในวัตถุเอง
-        CurrentHealth = maxHealth;
-        MoveSpeed = defaultMoveSpeed;
+        CurrentHealth = MaxHealth;
     }
 
     private void OnEnable()

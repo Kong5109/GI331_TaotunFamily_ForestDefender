@@ -1,16 +1,142 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    #region Variables & Properties
+    [field: Header("Enemy Base Stats")]
+    [field: SerializeField] public float DefaultHP { get; private set; } = 50f;
+    [field: SerializeField] public float DefaultArmor { get; private set; } = 20f;
+    [field: SerializeField] public float Speed { get; private set; } = 2.5f;
+    [field: SerializeField] public int Damage { get; private set; } = 1;
+
+    public float CurrentHP { get; private set; }
+    public float CurrentArmor { get; private set; }
+    public bool IsDead => CurrentHP <= ZeroValue;
+
+    public event Action<Enemy> OnDied;
+
+    private const float ZeroValue = 0f;
+    private const float WaypointArrivalThreshold = 0.05f;
+
+    private List<Transform> waypoints;
+    private int currentWaypointIndex;
+    private bool isInitialized;
+    #endregion
+
+    #region Unity Lifecycle Methods
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        
+        if (IsDead) return;
+
+        if (other.TryGetComponent<CoreTower>(out var core))
+        {
+            Attack(core);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (!isInitialized || IsDead) return;
+
+        Run();
     }
+    #endregion
+
+    #region Public Methods
+    public void Initialize(List<Transform> pathWaypoints, float hp, float armor, float speed, int damage)
+    {
+        waypoints = pathWaypoints;
+        currentWaypointIndex = 0;
+
+        CurrentHP = hp > ZeroValue ? hp : DefaultHP;
+        CurrentArmor = armor >= ZeroValue ? armor : DefaultArmor;
+        Speed = speed > ZeroValue ? speed : Speed;
+        Damage = damage > 0 ? damage : Damage;
+
+        if (waypoints != null && waypoints.Count > 0 && waypoints[0] != null)
+        {
+            transform.position = waypoints[0].position;
+        }
+
+        isInitialized = true;
+        gameObject.SetActive(true);
+    }
+
+    public void Run()
+    {
+        if (waypoints == null || currentWaypointIndex >= waypoints.Count) return;
+
+        MoveTowardsCurrentWaypoint();
+    }
+
+    public void TakeDamage(float rawDamage, bool isCrit, float critMultiplier)
+    {
+        if (IsDead) return;
+
+        // กฎเกณฑ์ Type A: หากมีเกราะอยู่ จะไม่สามารถติดคริติคอลได้ทั้งก้อน
+        if (CurrentArmor > ZeroValue)
+        {
+            float effectiveDamage = rawDamage;
+
+            if (effectiveDamage <= CurrentArmor)
+            {
+                CurrentArmor -= effectiveDamage;
+            }
+            else
+            {
+                float excessDamage = effectiveDamage - CurrentArmor;
+                CurrentArmor = ZeroValue;
+                CurrentHP = Mathf.Max(ZeroValue, CurrentHP - excessDamage);
+            }
+        }
+        else
+        {
+            float effectiveDamage = isCrit ? rawDamage * critMultiplier : rawDamage;
+            CurrentHP = Mathf.Max(ZeroValue, CurrentHP - effectiveDamage);
+        }
+
+        if (IsDead)
+        {
+            Dead();
+        }
+    }
+
+    public void Attack(CoreTower core)
+    {
+        if (core != null)
+        {
+            core.TakeDamage(Damage);
+        }
+
+        Dead();
+    }
+
+    public void Dead()
+    {
+        isInitialized = false;
+        OnDied?.Invoke(this);
+        gameObject.SetActive(false);
+    }
+    #endregion
+
+    #region Private Methods
+    private void MoveTowardsCurrentWaypoint()
+    {
+        Transform targetWaypoint = waypoints[currentWaypointIndex];
+        if (targetWaypoint == null) return;
+
+        Vector3 currentPos = transform.position;
+        Vector3 targetPos = targetWaypoint.position;
+
+        transform.position = Vector3.MoveTowards(currentPos, targetPos, Speed * Time.deltaTime);
+
+        if (Vector3.Distance(transform.position, targetPos) <= WaypointArrivalThreshold)
+        {
+            currentWaypointIndex++;
+        }
+    }
+    #endregion
 }
+

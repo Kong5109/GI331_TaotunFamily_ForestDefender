@@ -3,7 +3,8 @@
 Rule นี้ควบคุมการทำงาน สถาปัตยกรรม และการเขียนโค้ด Unity สำหรับโปรเจกต์นี้ทั้งหมด:
 
 1. **Draft Plan & Grill Me Together**: เมื่อได้รับคำสั่งหรือโจทย์ใหม่ ต้องจัดทำแบบร่าง Implementation Plan ส่งมาพร้อมกับคำถาม Grill Me ทันทีในก้าวแรก
-2. **Variables & Properties at Top**: ตัวแปรและ Properties อยู่บนสุดของคลาส ใช้ Public Properties (`get; private set;`) เป็นหลัก
+2. **Variables & Properties at Top**: ตัวแปรและ Properties อยู่บนสุดของคลาส ใช้ Public Properties ควบคู่กับ `[field: SerializeField]` (`[field: SerializeField] public float Speed { get; private set; } = 5f;`) เป็นหลัก
+
 3. **Order of Execution in Methods**:
    - Unity Lifecycle Methods อยู่ด้านบน เรียงตาม Order of Execution: `Awake` -> `OnEnable` -> `Reset` -> `Start` -> `FixedUpdate` -> Physics Callbacks -> `Update` -> `LateUpdate` -> `OnDisable` -> `OnDestroy`
    - ถัดลงมาเป็น Public Methods

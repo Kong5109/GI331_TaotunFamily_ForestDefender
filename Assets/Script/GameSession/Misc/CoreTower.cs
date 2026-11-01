@@ -1,16 +1,49 @@
+using System;
 using UnityEngine;
 
 public class CoreTower : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    #region Variables & Properties
+    [field: Header("Tower Settings")]
+    [field: SerializeField] public int MaxHP { get; private set; } = 100;
 
-    // Update is called once per frame
-    void Update()
+    public int CurrentHP { get; private set; }
+    public bool IsDestroyed => CurrentHP <= MinHealthThreshold;
+
+    public event Action<int, int> OnHPChanged;
+    public event Action OnCoreDestroyed;
+
+    private const int MinHealthThreshold = 0;
+    #endregion
+
+    #region Unity Lifecycle Methods
+    private void Awake()
     {
-        
+        CurrentHP = MaxHP;
     }
+    #endregion
+
+    #region Public Methods
+    public void TakeDamage(int damageAmount)
+    {
+        if (IsDestroyed) return;
+
+        CurrentHP = Mathf.Max(MinHealthThreshold, CurrentHP - damageAmount);
+        OnHPChanged?.Invoke(CurrentHP, MaxHP);
+
+        if (IsDestroyed)
+        {
+            HandleCoreDestroyed();
+        }
+    }
+    #endregion
+
+    #region Private Methods
+    private void HandleCoreDestroyed()
+    {
+        Debug.LogWarning("Core Tower Destroyed! Defeat!");
+        OnCoreDestroyed?.Invoke();
+    }
+    #endregion
 }
+

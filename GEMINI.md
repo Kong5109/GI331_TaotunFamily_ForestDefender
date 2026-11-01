@@ -19,8 +19,8 @@
 ## 2. การจัดระเบียบตัวแปรและโครงสร้างคลาส (Code Structure & Region Ordering)
 
 1. **ตัวแปรและ Properties อยู่บนสุดของคลาสเสมอ**:
-   - เน้นใช้ **Public Properties** เป็นหลักสำหรับการเข้าถึงค่าภายนอก (`public float Speed { get; private set; }`)
-   - ใช้ `[SerializeField] private` สำหรับตัวแปรที่ต้องการแสดงผลและปรับค่าใน Inspector
+   - ใช้ **`[field: SerializeField]` กับ Public Properties** เป็นหลักสำหรับการเปิดให้ปรับค่าใน Inspector และให้ภายนอกเข้าถึงได้แบบ Read-Only (`[field: SerializeField] public float Speed { get; private set; } = 5f;`)
+   - Properties ที่เป็น Runtime State ภายในให้ใช้ `public float CurrentHealth { get; private set; }` ตามปกติ
 2. **แบ่งโซนโค้ดด้วย `#region` อย่างชัดเจน** เรียงลำดับดังนี้:
    - `#region Variables & Properties`
    - `#region Unity Lifecycle Methods`

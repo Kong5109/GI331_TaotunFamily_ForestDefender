@@ -70,21 +70,20 @@ public class PlayerController : MonoBehaviour
 {
     #region Variables & Properties
     // 1. ตัวแปรและ Properties จะอยู่บนสุดของคลาสเสมอ
-    // 2. เน้นการใช้ Public Properties เป็นหลักในการเข้าถึงข้อมูลภายนอก
-    public float MoveSpeed { get; private set; }
+    // 2. ใช้ [field: SerializeField] กับ Public Properties เพื่อปรับค่าใน Inspector และอ่านค่าภายนอกได้ทันที
+    [field: Header("Movement Settings")]
+    [field: SerializeField] public float MoveSpeed { get; private set; } = 5.0f;
+
+    [field: Header("Combat Settings")]
+    [field: SerializeField] public int MaxHealth { get; private set; } = 100;
+
+    // Runtime Properties
     public int CurrentHealth { get; private set; }
     public bool IsDead => CurrentHealth <= MinHealthThreshold;
 
     // Const & Readonly (No Magic Numbers)
     private const int MinHealthThreshold = 0;
     private const float DefaultSpeedMultiplier = 1.0f;
-
-    // Serialized Fields สำหรับปรับแต่งใน Inspector
-    [Header("Movement Settings")]
-    [SerializeField] private float baseMoveSpeed = 5.0f;
-
-    [Header("Combat Settings")]
-    [SerializeField] private int maxHealth = 100;
     #endregion
 
     #region Unity Lifecycle Methods
