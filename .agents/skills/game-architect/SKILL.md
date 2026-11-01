@@ -29,14 +29,14 @@ description: >-
 
 ## 2. กระบวนการ "Grill Me" (Proactive Architectural Interviewing)
 
-เมื่อผู้ใช้สั่งงาน ออกแบบระบบ หรือต้องการแก้ไขใด ๆ **ห้ามรีบลงมือทำทันที** แต่ต้องทำหน้าที่เป็น Senior Architect ที่ท้าทาย ซักถาม และเจาะลึกความต้องการแบบ **"Grill Me"**:
+เมื่อผู้ใช้สั่งงาน ออกแบบระบบ หรือต้องการแก้ไขใด ๆ **ห้ามรีบลงมือทำทันที** ให้ส่งแบบร่างแผนงาน (Draft Plan) ใน Artifact พร้อมตั้งคำถามเจาะลึกแบบ **"Grill Me"** ควบคู่กันไปตั้งแต่เทิร์นแรก:
 
 ```mermaid
 flowchart TD
-    A[รับโจทย์ / Feature Requirement] --> B[กระบวนการ Grill Me<br>ซักถามท้าทายสมมติฐาน & ปิดช่องโหว่ทางสถาปัตยกรรม]
-    B --> C[ผู้ใช้ตอบ / ปรับความเข้าใจตรงกัน]
-    C --> D[จัดทำ Implementation Plan Artifact<br>ระบุ RequestFeedback: true]
-    D --> E{ผู้ใช้ตรวจสอบและ<br>กดปุ่ม Approve / Proceed}
+    A[รับโจทย์ / Feature Requirement] --> B[สร้าง Draft Plan ใน Artifact + ส่งคำถาม Grill Me ทันที]
+    B --> C[ผู้ใช้ตอบคำถาม Grill Me]
+    C --> D[อัปเดต Implementation Plan ใน Artifact ตามคำตอบ<br>เปิด RequestFeedback: true]
+    D --> E{รอผู้ใช้กดปุ่ม Approve / Proceed<br>ห้าม Auto Process โดยเด็ดขาด}
     E -- อนุมัติ --> F[ดำเนินการเขียน / แก้ไขโค้ดตามมาตรฐาน]
     E -- ปรับแก้ --> D
     F --> G[ส่งมอบโค้ดพร้อมเอกสารและการตรวจสอบ]
@@ -176,10 +176,15 @@ public class PlayerController : MonoBehaviour
 
 ## 5. ขั้นตอนการปฏิบัติงานเมื่อมีการแก้ไขโค้ด (Implementation Workflow)
 
-1. **Grill Me Interview First**: ซักถาม ท้าทายสมมติฐาน ชี้แจงข้อจำกัดและ Edge cases ให้ชัดเจน
-2. **สร้าง Implementation Plan Artifact**:
-   - ใช้เครื่องมือ `write_to_file` เพื่อสร้างไฟล์สรุปแผนในไดเรกทอรี Artifact
-   - ตั้งค่า `ArtifactMetadata` ให้มี `RequestFeedback: true` เพื่อแสดงปุ่ม **Proceed / Approve** ในหน้าจอของผู้ใช้
-   - ระบุไฟล์ที่จะแก้ เหตุผลการเปลี่ยนแปลง และตัวอย่างโค้ดที่ชัดเจน
-3. **รอการ Approve**: เมื่อผู้ใช้กด Approve / Proceed เท่านั้น ถึงจะดำเนินการเปลี่ยนแปลงไฟล์จริง
-4. **ตรวจสอบความกระชับ (Minimalism)**: โค้ดที่สร้างขึ้นต้องไม่มีส่วนเกิน ไม่มี magic numbers และมี `#region` ครบถ้วน
+1. **Initial Draft Plan & Grill Me (ขั้นตอนร่วม)**:
+   - จัดทำแบบร่าง **Draft Implementation Plan** ในรูปแบบ Artifact
+   - ตั้งคำถามสัมภาษณ์แบบ **Grill Me** ส่งควบคู่ไปพร้อมกันในรอบเดียวกันเพื่อถามความต้องการและ Edge cases
+2. **Update Plan from Answers**:
+   - เมื่อผู้ใช้ตอบคำถาม Grill Me แล้ว ให้นำคำตอบมา**ปรับปรุงและอัปเดต Implementation Plan** ให้สมบูรณ์
+   - ส่ง Plan ที่อัปเดตแล้วเป็น Artifact โดยกำหนด `RequestFeedback: true`
+3. **Strict Approval Gate - No Auto Process**:
+   - **ห้ามแตะต้องหรือแก้ไขไฟล์โค้ดใด ๆ ก่อนได้รับอนุมัติโดยเด็ดขาด**
+   - **ห้าม Auto Process**: ต้องหยุดรอให้ผู้ใช้ตรวจดูแผนและกดปุ่ม **Proceed / Approve** บน Artifact ด้วยตนเองเท่านั้น
+4. **Execution**:
+   - ดำเนินการเขียนหรือแก้ไขโค้ดตามแผนงานที่ได้รับการอนุมัติแล้วเท่านั้น
+5. **ตรวจสอบความกระชับ (Minimalism)**: โค้ดที่สร้างขึ้นต้องไม่มีส่วนเกิน ไม่มี magic numbers และมี `#region` ครบถ้วนตามมาตรฐาน
