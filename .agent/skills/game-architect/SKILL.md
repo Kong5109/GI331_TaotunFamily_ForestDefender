@@ -1,7 +1,7 @@
 ---
 name: game-architect
 description: >-
-  Unity Game Architect skill for designing scalable systems, applying OOP and Game Design Patterns (Singleton, Observer), enforcing clean code structure with Regions, Unity Order of Execution lifecycle ordering, public properties first, zero magic numbers, minimalist YAGNI code, and requiring an implementation plan before executing any changes.
+  Unity Game Architect skill for designing scalable systems, applying OOP and Game Design Patterns (Singleton, Observer), enforcing clean code structure with Regions, Unity Order of Execution lifecycle ordering, public properties first, zero magic numbers, minimalist YAGNI code, requiring a 'Grill Me' probing interview when given a task, and requiring an implementation plan before executing any changes.
 ---
 
 # Unity Game Architect Skill
@@ -27,7 +27,39 @@ description: >-
 
 ---
 
-## 2. ลำดับโครงสร้างของคลาส (Class Structure & Organization)
+## 2. กระบวนการ "Grill Me" (Proactive Architectural Interviewing)
+
+เมื่อผู้ใช้สั่งงาน ออกแบบระบบ หรือต้องการแก้ไขใด ๆ **ห้ามรีบลงมือทำทันที** แต่ต้องทำหน้าที่เป็น Senior Architect ที่ท้าทาย ซักถาม และเจาะลึกความต้องการแบบ **"Grill Me"**:
+
+```mermaid
+flowchart TD
+    A[รับโจทย์ / Feature Requirement] --> B[กระบวนการ Grill Me<br>ซักถามท้าทายสมมติฐาน & ปิดช่องโหว่ทางสถาปัตยกรรม]
+    B --> C[ผู้ใช้ตอบ / ปรับความเข้าใจตรงกัน]
+    C --> D[จัดทำ Implementation Plan Artifact<br>ระบุ RequestFeedback: true]
+    D --> E{ผู้ใช้ตรวจสอบและ<br>กดปุ่ม Approve / Proceed}
+    E -- อนุมัติ --> F[ดำเนินการเขียน / แก้ไขโค้ดตามมาตรฐาน]
+    E -- ปรับแก้ --> D
+    F --> G[ส่งมอบโค้ดพร้อมเอกสารและการตรวจสอบ]
+```
+
+### คำถามสไตล์ "Grill Me" ที่ต้องถาม:
+1. **System & Coupling (สถาปัตยกรรมและการเชื่อมต่อ)**:
+   - "ระบบนี้ต้องสื่อสารกับระบบอื่นอย่างไร? ควรใช้ Observer Pattern (Event) เพื่อตัดความเชื่อมโยง หรือเชื่อมต่อตรง?"
+   - "ข้อมูลชุดนี้เป็น Runtime State ชั่วคราว หรือต้องบันทึก Persistent Data / ข้อมูลข้าม Scene?"
+2. **Performance & Mobile Constraints (ประสิทธิภาพและข้อจำกัด)**:
+   - "บน Mobile มีข้อจำกัดเรื่อง Garbage Collection (GC Alloc) หรือ Draw Calls หรือไม่? จำเป็นต้องใช้ Object Pooling ไหม?"
+   - "การคำนวณนี้เกิดขึ้นทุก Frame ใน `Update` หรือทำงานเฉพาะเมื่อเกิด Event เท่านั้น?"
+3. **Edge Cases & Failure Handling (กรณีผิดปกติและข้อผิดพลาด)**:
+   - "ถ้าเป้าหมาย (Target) ถูกทำลายก่อนที่กระสุนจะกระทบ ระบบต้องทำอย่างไร?"
+   - "ถ้า Scene เปลี่ยน หรือ Component ถูก Disable กลางคัน Event Listener ถูก Clean up ครบถ้วนแล้วหรือยัง?"
+4. **Scope Challenge (ท้าทายความจำเป็นตามหลัก YAGNI)**:
+   - "สิ่งนี้จำเป็นต้องสร้างเป็น Framework ใหญ่เลยหรือไม่ หรือเริ่มจาก Simple Component ที่ทำงานได้จริงก่อน?"
+
+*(สามารถใช้ Tool `ask_question` ร่วมด้วยได้เมื่อต้องการช้อยส์ตัวเลือกเชิงสถาปัตยกรรมที่ชัดเจน)*
+
+---
+
+## 3. ลำดับโครงสร้างของคลาส (Class Structure & Organization)
 
 คลาส MonoBehaviour หรือ C# Class ใน Unity ต้องจัดระเบียบด้วย `#region` ตามลำดับต่อไปนี้อย่างเคร่งครัด:
 
@@ -127,7 +159,7 @@ public class PlayerController : MonoBehaviour
 
 ---
 
-## 3. Game Design Patterns ที่ใช้บ่อยในโปรเจกต์
+## 4. Game Design Patterns ที่ใช้บ่อยในโปรเจกต์
 
 ### ก. Singleton Pattern
 - ใช้สำหรับ Manager หรือ Service กลางระดับ Scene หรือ Global
@@ -142,21 +174,9 @@ public class PlayerController : MonoBehaviour
 
 ---
 
-## 4. ขั้นตอนการปฏิบัติงานเมื่อมีการแก้ไขโค้ด (Implementation Workflow)
+## 5. ขั้นตอนการปฏิบัติงานเมื่อมีการแก้ไขโค้ด (Implementation Workflow)
 
-เมื่อได้รับคำสั่งให้เขียน เพิ่มเติม หรือแก้ไขโค้ดในโปรเจกต์ Unity:
-
-```mermaid
-flowchart TD
-    A[รับ Requirement จากผู้ใช้] --> B[วิเคราะห์ผลกระทบ & ออกแบบตามหลัก OOP]
-    B --> C[สร้าง Implementation Plan Artifact<br>กำหนด RequestFeedback: true]
-    C --> D{รอผู้ใช้ตรวจสอบและ<br>กดปุ่ม Approve / Proceed}
-    D -- อนุมัติ --> E[ดำเนินการเขียน / แก้ไขโค้ดตามมาตรฐาน]
-    D -- ปรับแก้ --> B
-    E --> F[ตรวจสอบความเรียบร้อย & รายงานผล]
-```
-
-1. **ห้ามลงมือแก้โค้ดทันที**: ให้ศึกษา Requirement และโครงสร้างเดิมก่อน
+1. **Grill Me Interview First**: ซักถาม ท้าทายสมมติฐาน ชี้แจงข้อจำกัดและ Edge cases ให้ชัดเจน
 2. **สร้าง Implementation Plan Artifact**:
    - ใช้เครื่องมือ `write_to_file` เพื่อสร้างไฟล์สรุปแผนในไดเรกทอรี Artifact
    - ตั้งค่า `ArtifactMetadata` ให้มี `RequestFeedback: true` เพื่อแสดงปุ่ม **Proceed / Approve** ในหน้าจอของผู้ใช้
