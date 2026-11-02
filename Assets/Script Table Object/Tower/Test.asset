@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e856b5ea95a374c9c02cbee6194ac7, type: 3}
+  m_Name: Test
+  m_EditorClassIdentifier: Assembly-CSharp::TowerSO
+  <Icon>k__BackingField: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  <TowerName>k__BackingField: Tower
+  <Cost>k__BackingField: 5
+  <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 04ccf9b07e950344cb3d053c4f77d6e5, type: 3}
+  <BaseDamage>k__BackingField: 999
+  <Range>k__BackingField: 5
+  <Rate>k__BackingField: 1
+  <CriRate>k__BackingField: 10
+  <CriDmg>k__BackingField: 1.5
+  <DamagePerLevel>k__BackingField: 2
