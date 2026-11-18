@@ -42,6 +42,7 @@ public class CoreTower : MonoBehaviour
     private void HandleCoreDestroyed()
     {
         Debug.LogWarning("Core Tower Destroyed! Defeat!");
+#warning [PENDING: GameManager / MetaProgression] Handle defeat UI, grant Gem rewards, and save progression to JSON.
         OnCoreDestroyed?.Invoke();
     }
     #endregion

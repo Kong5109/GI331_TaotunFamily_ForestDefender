@@ -242,6 +242,7 @@ public class TowerSystem : MonoBehaviour
 
     private void HandleGlobalBuffUpdated()
     {
+#warning [PENDING: BuffShop] Pull latest global buff percentages from BuffShop/BuffManager and pass into UpdateBuffs(...) before UpdateStats().
         UpdateStats();
     }
 

@@ -16,7 +16,7 @@ MonoBehaviour:
   <TowerName>k__BackingField: Tower
   <Cost>k__BackingField: 5
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 04ccf9b07e950344cb3d053c4f77d6e5, type: 3}
-  <BaseDamage>k__BackingField: 999
+  <BaseDamage>k__BackingField: 20
   <Range>k__BackingField: 5
   <Rate>k__BackingField: 1
   <CriRate>k__BackingField: 10

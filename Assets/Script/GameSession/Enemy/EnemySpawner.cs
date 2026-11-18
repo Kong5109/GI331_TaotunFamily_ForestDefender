@@ -143,6 +143,7 @@ public class EnemySpawner : MonoBehaviour
 
         while (SurvivalTime < MaxSurvivalTime)
         {
+#warning [PENDING: GameOver / CoreTower] Stop spawning or exit SpawnGameRoutine when coreTower.IsDestroyed is true.
             SpawnSingleEnemy();
 
             yield return intervalWait;
@@ -170,6 +171,7 @@ public class EnemySpawner : MonoBehaviour
         activeEnemies.Add(enemy);
         enemy.OnDied += HandleEnemyDied;
 
+#warning [PENDING: WaveSystem / EnemyData] Replace ZeroValue placeholders with wave-scaled HP, Armor, Speed, and Damage.
         enemy.Initialize(waypoints, ZeroValue, ZeroValue, ZeroValue, 0);
     }
 
@@ -188,6 +190,7 @@ public class EnemySpawner : MonoBehaviour
 
         IsGameWon = true;
         Debug.Log("Victory! All enemies cleared after time expired.");
+#warning [PENDING: GameManager / MetaProgression] Handle victory UI, grant Gem rewards, and save progression to JSON.
         OnGameVictory?.Invoke();
     }
 
