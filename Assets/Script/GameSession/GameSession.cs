@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,6 +10,12 @@ public class GameSession : MonoBehaviour
 {
     #region Variables & Properties
     public static GameSession Instance { get; private set; }
+
+    [field: Header("End-Game References")]
+    [field: SerializeField] public EnemySpawner Spawner { get; private set; }
+    [field: SerializeField] public CoreTower Core { get; private set; }
+    [field: SerializeField] public GameReward RewardSystem { get; private set; }
+    [field: SerializeField] public float VictoryDelaySeconds { get; private set; } = DefaultVictoryDelaySeconds;
 
     [field: Header("Economy Settings")]
     [field: SerializeField] public int StartingGold { get; private set; } = DefaultStartingGold;
@@ -24,16 +31,26 @@ public class GameSession : MonoBehaviour
     public float BuffCriDmg { get; private set; }
     public int BuffGoldPerSec { get; private set; }
 
+    public bool IsGameEnded { get; private set; }
+    public bool IsVictory { get; private set; }
+
     public event Action<int> OnGoldChanged;
     public event Action OnBuffStatsChanged;
+    public event Action OnGameVictory;
+    public event Action OnGameDefeat;
 
     private const float GoldTickIntervalSeconds = 1f;
+    private const float DefaultVictoryDelaySeconds = 3f;
+    private const float NormalTimeScale = 1f;
+    private const float PausedTimeScale = 0f;
     private const int MinGoldAmount = 0;
     private const float MinBuffValue = 0f;
     private const int DefaultStartingGold = 0;
     private const int DefaultGoldPerSec = 1;
 
     private float _goldTimer;
+    private bool _isVictoryPending;
+    private Coroutine _victoryDelayCoroutine;
     #endregion
 
     #region Unity Lifecycle Methods
@@ -46,11 +63,27 @@ public class GameSession : MonoBehaviour
         }
 
         Instance = this;
+        Time.timeScale = NormalTimeScale;
         CurrentGold = Mathf.Max(MinGoldAmount, StartingGold);
+    }
+
+    private void OnEnable()
+    {
+        if (Spawner != null)
+        {
+            Spawner.OnGameVictory += HandleSpawnerVictory;
+        }
+
+        if (Core != null)
+        {
+            Core.OnCoreDestroyed += HandleCoreDestroyed;
+        }
     }
 
     private void Update()
     {
+        if (IsGameEnded) return;
+
         int currentGoldPerSec = TotalGoldPerSec;
         if (currentGoldPerSec <= MinGoldAmount) return;
 
@@ -62,10 +95,30 @@ public class GameSession : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        if (Spawner != null)
+        {
+            Spawner.OnGameVictory -= HandleSpawnerVictory;
+        }
+
+        if (Core != null)
+        {
+            Core.OnCoreDestroyed -= HandleCoreDestroyed;
+        }
+    }
+
     private void OnDestroy()
     {
+        if (_victoryDelayCoroutine != null)
+        {
+            StopCoroutine(_victoryDelayCoroutine);
+            _victoryDelayCoroutine = null;
+        }
+
         if (Instance == this)
         {
+            Time.timeScale = NormalTimeScale;
             Instance = null;
         }
     }
@@ -132,5 +185,63 @@ public class GameSession : MonoBehaviour
     #endregion
 
     #region Private Methods
+    private void HandleSpawnerVictory()
+    {
+        if (IsGameEnded || _isVictoryPending) return;
+
+        _isVictoryPending = true;
+        _victoryDelayCoroutine = StartCoroutine(VictoryDelayRoutine());
+    }
+
+    private IEnumerator VictoryDelayRoutine()
+    {
+        if (VictoryDelaySeconds > MinBuffValue)
+        {
+            yield return new WaitForSeconds(VictoryDelaySeconds);
+        }
+
+        _victoryDelayCoroutine = null;
+        CompleteEndGame(true);
+
+        if (RewardSystem != null)
+        {
+            RewardSystem.GrantVictoryReward();
+        }
+    }
+
+    private void HandleCoreDestroyed()
+    {
+        if (IsGameEnded || _isVictoryPending) return;
+
+        if (Spawner != null)
+        {
+            Spawner.StopSpawning();
+        }
+
+        CompleteEndGame(false);
+
+        if (RewardSystem != null)
+        {
+            RewardSystem.GrantDefeatReward();
+        }
+    }
+
+    private void CompleteEndGame(bool isVictory)
+    {
+        if (IsGameEnded) return;
+
+        IsGameEnded = true;
+        IsVictory = isVictory;
+        Time.timeScale = PausedTimeScale;
+
+        if (isVictory)
+        {
+            OnGameVictory?.Invoke();
+        }
+        else
+        {
+            OnGameDefeat?.Invoke();
+        }
+    }
     #endregion
 }

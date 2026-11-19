@@ -86,6 +86,15 @@ public class EnemySpawner : MonoBehaviour
 
         spawnLoopCoroutine = StartCoroutine(SpawnGameRoutine());
     }
+
+    public void StopSpawning()
+    {
+        if (spawnLoopCoroutine != null)
+        {
+            StopCoroutine(spawnLoopCoroutine);
+            spawnLoopCoroutine = null;
+        }
+    }
     #endregion
 
     #region Private Methods
@@ -143,7 +152,12 @@ public class EnemySpawner : MonoBehaviour
 
         while (SurvivalTime < MaxSurvivalTime)
         {
-#warning [PENDING: GameOver / CoreTower] Stop spawning or exit SpawnGameRoutine when coreTower.IsDestroyed is true.
+            if (coreTower != null && coreTower.IsDestroyed)
+            {
+                spawnLoopCoroutine = null;
+                yield break;
+            }
+
             SpawnSingleEnemy();
 
             yield return intervalWait;
@@ -190,7 +204,6 @@ public class EnemySpawner : MonoBehaviour
 
         IsGameWon = true;
         Debug.Log("Victory! All enemies cleared after time expired.");
-#warning [PENDING: GameManager / MetaProgression] Handle victory UI, grant Gem rewards, and save progression to JSON.
         OnGameVictory?.Invoke();
     }
 
