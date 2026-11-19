@@ -15,6 +15,6 @@ public class BuffSO : ScriptableObject
     [field: SerializeField] public float Rate { get; private set; }
     [field: SerializeField] public float CriRate { get; private set; }
     [field: SerializeField] public float CriDmg { get; private set; }
-    [field: SerializeField] public float GoldPerSec { get; private set; }
+    [field: SerializeField] public int GoldPerSec { get; private set; }
     #endregion
 }

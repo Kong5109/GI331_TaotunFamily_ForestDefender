@@ -39,8 +39,6 @@ public class TowerSystem : MonoBehaviour
     public TowerState CurrentState { get; private set; } = TowerState.Idle;
     public Enemy CurrentTarget { get; private set; }
 
-    public static event Action OnGlobalBuffUpdated;
-
     private const float ZeroValue = 0f;
     private const float PercentDivisor = 100f;
     private const float PercentBase = 1f;
@@ -54,6 +52,7 @@ public class TowerSystem : MonoBehaviour
     private readonly Queue<Projectile> projectilePool = new();
     private ContactFilter2D contactFilter;
     private float attackCooldownTimer;
+    private bool isBuffSubscribed;
     #endregion
 
     #region Unity Lifecycle Methods
@@ -66,7 +65,8 @@ public class TowerSystem : MonoBehaviour
 
     private void OnEnable()
     {
-        OnGlobalBuffUpdated += HandleGlobalBuffUpdated;
+        SubscribeToSessionBuffs();
+        ApplyBuffsFromSession();
     }
 
     private void Start()
@@ -75,6 +75,9 @@ public class TowerSystem : MonoBehaviour
         {
             FirePoint = transform;
         }
+
+        SubscribeToSessionBuffs();
+        ApplyBuffsFromSession();
     }
 
     private void Update()
@@ -85,7 +88,7 @@ public class TowerSystem : MonoBehaviour
 
     private void OnDisable()
     {
-        OnGlobalBuffUpdated -= HandleGlobalBuffUpdated;
+        UnsubscribeFromSessionBuffs();
     }
 
     private void OnDrawGizmosSelected()
@@ -137,11 +140,6 @@ public class TowerSystem : MonoBehaviour
 
         CriRate = Mathf.Clamp(StatData.CriRate * (PercentBase + (BuffCriRate / PercentDivisor)), MinPercentThreshold, MaxPercentThreshold);
         CriDmg = StatData.CriDmg * (PercentBase + (BuffCriDmg / PercentDivisor));
-    }
-
-    public static void TriggerGlobalBuffUpdate()
-    {
-        OnGlobalBuffUpdated?.Invoke();
     }
 
     public Enemy FindEnemy()
@@ -240,10 +238,42 @@ public class TowerSystem : MonoBehaviour
         }
     }
 
+    private void SubscribeToSessionBuffs()
+    {
+        if (isBuffSubscribed || GameSession.Instance == null) return;
+
+        GameSession.Instance.OnBuffStatsChanged += HandleGlobalBuffUpdated;
+        isBuffSubscribed = true;
+    }
+
+    private void UnsubscribeFromSessionBuffs()
+    {
+        if (!isBuffSubscribed) return;
+
+        if (GameSession.Instance != null)
+        {
+            GameSession.Instance.OnBuffStatsChanged -= HandleGlobalBuffUpdated;
+        }
+
+        isBuffSubscribed = false;
+    }
+
     private void HandleGlobalBuffUpdated()
     {
-#warning [PENDING: BuffShop] Pull latest global buff percentages from BuffShop/BuffManager and pass into UpdateBuffs(...) before UpdateStats().
-        UpdateStats();
+        ApplyBuffsFromSession();
+    }
+
+    private void ApplyBuffsFromSession()
+    {
+        GameSession session = GameSession.Instance;
+        if (session == null) return;
+
+        UpdateBuffs(
+            session.BuffDamage,
+            session.BuffRange,
+            session.BuffRate,
+            session.BuffCriRate,
+            session.BuffCriDmg);
     }
 
     private void InitializeContactFilter()

@@ -87,11 +87,12 @@ public class BuffShopUI : MonoBehaviour
         BuffInventory emptySlot = FindFirstEmptyInventorySlot();
         if (emptySlot == null) return;
 
-#warning [PENDING: Economy] Check and deduct SelectedShopBuff.Cost before adding to inventory.
+        if (GameSession.Instance == null || !GameSession.Instance.TrySpendGold(SelectedShopBuff.Cost)) return;
+
         emptySlot.SetData(SelectedShopBuff);
+        GameSession.Instance.UpdateBuffStats(buffInventories);
         OnBuffPurchased?.Invoke(SelectedShopBuff);
 
-#warning [PENDING: BuffManager / TowerSystem] Recalculate global buffs from buffInventories and trigger TowerSystem.TriggerGlobalBuffUpdate().
         UpdateBuyButtonState();
     }
 
@@ -102,11 +103,16 @@ public class BuffShopUI : MonoBehaviour
         BuffSO soldBuff = SelectedInventorySlot.BuffData;
         int refundAmount = Mathf.RoundToInt(soldBuff.Cost * sellRefundRatio);
 
-#warning [PENDING: Economy] Add refundAmount back to player Gold when selling buff.
         SelectedInventorySlot.Clear();
+
+        if (GameSession.Instance != null)
+        {
+            GameSession.Instance.AddGold(refundAmount);
+            GameSession.Instance.UpdateBuffStats(buffInventories);
+        }
+
         OnBuffSold?.Invoke(soldBuff, refundAmount);
 
-#warning [PENDING: BuffManager / TowerSystem] Recalculate global buffs from buffInventories and trigger TowerSystem.TriggerGlobalBuffUpdate().
         ClearSelectionAndHideUI();
     }
     #endregion
@@ -136,6 +142,11 @@ public class BuffShopUI : MonoBehaviour
             sellButton.onClick.AddListener(SellSelectedBuff);
         }
 
+        if (GameSession.Instance != null)
+        {
+            GameSession.Instance.OnGoldChanged += HandleGoldChanged;
+        }
+
         isSubscribed = true;
     }
 
@@ -161,6 +172,11 @@ public class BuffShopUI : MonoBehaviour
         if (sellButton != null)
         {
             sellButton.onClick.RemoveListener(SellSelectedBuff);
+        }
+
+        if (GameSession.Instance != null)
+        {
+            GameSession.Instance.OnGoldChanged -= HandleGoldChanged;
         }
 
         isSubscribed = false;
@@ -232,12 +248,20 @@ public class BuffShopUI : MonoBehaviour
         return null;
     }
 
+    private void HandleGoldChanged(int currentGold)
+    {
+        if (SelectedShopBuff == null) return;
+
+        UpdateBuyButtonState();
+    }
+
     private void UpdateBuyButtonState()
     {
         if (buyButton == null) return;
 
         bool hasEmptySlot = FindFirstEmptyInventorySlot() != null;
-        buyButton.interactable = SelectedShopBuff != null && hasEmptySlot;
+        bool hasEnoughGold = GameSession.Instance != null && SelectedShopBuff != null && GameSession.Instance.CurrentGold >= SelectedShopBuff.Cost;
+        buyButton.interactable = SelectedShopBuff != null && hasEmptySlot && hasEnoughGold;
     }
 
     private void SetActionButtons(bool showBuy, bool showSell)
