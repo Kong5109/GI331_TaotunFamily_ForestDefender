@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 610bd29e4f33ad14fb55a91359666d14, type: 3}
   m_Name: Damage1
   m_EditorClassIdentifier: Assembly-CSharp::BuffSO
-  <Icon>k__BackingField: {fileID: 21300000, guid: 2d089513ae4adfc48a683c362ad9992c, type: 3}
-  <Name>k__BackingField: Buff1
+  <Icon>k__BackingField: {fileID: 21300000, guid: 0348bcf7c56527f41b8d160324e6b0f2, type: 3}
+  <Name>k__BackingField: Damage1
   <Cost>k__BackingField: 100
-  <Damage>k__BackingField: 99
+  <Damage>k__BackingField: 10
   <Range>k__BackingField: 0
   <Rate>k__BackingField: 0
   <CriRate>k__BackingField: 0

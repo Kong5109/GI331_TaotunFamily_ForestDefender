@@ -1,0 +1,2511 @@
+fileFormatVersion: 2
+guid: 30e088d35049ce242a1c9708120191cb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5867699679286397734
+    second: zombie-atlas-v4_0
+  - first:
+      213: 7354679690333484339
+    second: zombie-atlas-v4_1
+  - first:
+      213: 6914165967134603311
+    second: zombie-atlas-v4_2
+  - first:
+      213: 5218420583215630676
+    second: zombie-atlas-v4_3
+  - first:
+      213: -3703232163290845954
+    second: zombie-atlas-v4_4
+  - first:
+      213: 1527446906282724495
+    second: zombie-atlas-v4_5
+  - first:
+      213: 4046322391138721686
+    second: zombie-atlas-v4_6
+  - first:
+      213: 2858918818405657541
+    second: zombie-atlas-v4_7
+  - first:
+      213: 4908472306687272639
+    second: zombie-atlas-v4_8
+  - first:
+      213: -4972852090135484773
+    second: zombie-atlas-v4_9
+  - first:
+      213: 839189641193348015
+    second: zombie-atlas-v4_10
+  - first:
+      213: 4700218175378783057
+    second: zombie-atlas-v4_11
+  - first:
+      213: -528632644978267568
+    second: zombie-atlas-v4_12
+  - first:
+      213: -2715261595163050795
+    second: zombie-atlas-v4_13
+  - first:
+      213: 783787190983375457
+    second: zombie-atlas-v4_14
+  - first:
+      213: -4861399537083980826
+    second: zombie-atlas-v4_15
+  - first:
+      213: -29580132670558976
+    second: zombie-atlas-v4_16
+  - first:
+      213: -6094085078142663846
+    second: zombie-atlas-v4_17
+  - first:
+      213: -8061158062413990745
+    second: zombie-atlas-v4_18
+  - first:
+      213: -5122092354985405766
+    second: zombie-atlas-v4_19
+  - first:
+      213: 2657974115755805119
+    second: zombie-atlas-v4_20
+  - first:
+      213: -1166338109410877920
+    second: zombie-atlas-v4_21
+  - first:
+      213: 5843794117372878069
+    second: zombie-atlas-v4_22
+  - first:
+      213: -4085766704505685046
+    second: zombie-atlas-v4_23
+  - first:
+      213: -529684175008379994
+    second: zombie-atlas-v4_24
+  - first:
+      213: -5347553638816765794
+    second: zombie-atlas-v4_25
+  - first:
+      213: -7609227182797329220
+    second: zombie-atlas-v4_26
+  - first:
+      213: 994359906904801654
+    second: zombie-atlas-v4_27
+  - first:
+      213: -1867424099361431870
+    second: zombie-atlas-v4_28
+  - first:
+      213: -1690056372346909556
+    second: zombie-atlas-v4_29
+  - first:
+      213: -8134435915952910655
+    second: zombie-atlas-v4_30
+  - first:
+      213: -7570445434461291432
+    second: zombie-atlas-v4_31
+  - first:
+      213: 7335564280004125925
+    second: zombie-atlas-v4_32
+  - first:
+      213: 5113435058170776973
+    second: zombie-atlas-v4_33
+  - first:
+      213: 6530077201452417356
+    second: zombie-atlas-v4_34
+  - first:
+      213: -3467986090191398329
+    second: zombie-atlas-v4_35
+  - first:
+      213: 3545708213708744098
+    second: zombie-atlas-v4_36
+  - first:
+      213: -8525418145405856856
+    second: zombie-atlas-v4_37
+  - first:
+      213: -4076093555019359696
+    second: zombie-atlas-v4_38
+  - first:
+      213: 6449608772356615829
+    second: zombie-atlas-v4_39
+  - first:
+      213: 3639623418358831858
+    second: zombie-atlas-v4_40
+  - first:
+      213: 2688228506330441485
+    second: zombie-atlas-v4_41
+  - first:
+      213: 7250927668075252475
+    second: zombie-atlas-v4_42
+  - first:
+      213: 2029641756534924397
+    second: zombie-atlas-v4_43
+  - first:
+      213: 6270846576475466985
+    second: zombie-atlas-v4_44
+  - first:
+      213: -4151262718938449984
+    second: zombie-atlas-v4_45
+  - first:
+      213: 4171388967344095656
+    second: zombie-atlas-v4_46
+  - first:
+      213: 3948995283162877235
+    second: zombie-atlas-v4_47
+  - first:
+      213: -7843562463776897400
+    second: zombie-atlas-v4_48
+  - first:
+      213: 5370578303718190343
+    second: zombie-atlas-v4_49
+  - first:
+      213: -1710729834465449760
+    second: zombie-atlas-v4_50
+  - first:
+      213: -7721614373701921005
+    second: zombie-atlas-v4_51
+  - first:
+      213: -3889671063853325195
+    second: zombie-atlas-v4_52
+  - first:
+      213: 8353261577547225802
+    second: zombie-atlas-v4_53
+  - first:
+      213: 5208333302090000122
+    second: zombie-atlas-v4_54
+  - first:
+      213: -5037396276767960849
+    second: zombie-atlas-v4_55
+  - first:
+      213: 6836496359054803729
+    second: zombie-atlas-v4_56
+  - first:
+      213: 7650185428701762119
+    second: zombie-atlas-v4_57
+  - first:
+      213: -7641161118681549754
+    second: zombie-atlas-v4_58
+  - first:
+      213: -1336864475358504413
+    second: zombie-atlas-v4_59
+  - first:
+      213: -6696520386837448439
+    second: zombie-atlas-v4_60
+  - first:
+      213: 4129270428481875063
+    second: zombie-atlas-v4_61
+  - first:
+      213: 131046615686923148
+    second: zombie-atlas-v4_62
+  - first:
+      213: -6819612263086387462
+    second: zombie-atlas-v4_63
+  - first:
+      213: 6870423882911022191
+    second: zombie-atlas-v4_64
+  - first:
+      213: -813287365765806589
+    second: zombie-atlas-v4_65
+  - first:
+      213: 7577238330167546712
+    second: zombie-atlas-v4_66
+  - first:
+      213: 6221441065498121532
+    second: zombie-atlas-v4_67
+  - first:
+      213: 6098877588047375745
+    second: zombie-atlas-v4_68
+  - first:
+      213: 3209923083806721846
+    second: zombie-atlas-v4_69
+  - first:
+      213: -5246690322934583141
+    second: zombie-atlas-v4_70
+  - first:
+      213: 7321687395878854286
+    second: zombie-atlas-v4_71
+  - first:
+      213: 8391985443032140861
+    second: zombie-atlas-v4_72
+  - first:
+      213: 3774040711629848308
+    second: zombie-atlas-v4_73
+  - first:
+      213: 2012960544117117206
+    second: zombie-atlas-v4_74
+  - first:
+      213: 6556645585182176303
+    second: zombie-atlas-v4_75
+  - first:
+      213: 2140351577010388225
+    second: zombie-atlas-v4_76
+  - first:
+      213: -1365987039088836054
+    second: zombie-atlas-v4_77
+  - first:
+      213: 1435123360413664714
+    second: zombie-atlas-v4_78
+  - first:
+      213: 5141431426917675164
+    second: zombie-atlas-v4_79
+  - first:
+      213: 4253975656756378839
+    second: zombie-atlas-v4_80
+  - first:
+      213: 8266796216131949694
+    second: zombie-atlas-v4_81
+  - first:
+      213: 8668262027339246587
+    second: zombie-atlas-v4_82
+  - first:
+      213: -7186723750653757185
+    second: zombie-atlas-v4_83
+  - first:
+      213: -4598125015544561001
+    second: zombie-atlas-v4_84
+  - first:
+      213: 3383521194875310589
+    second: zombie-atlas-v4_85
+  - first:
+      213: 7524466034453095857
+    second: zombie-atlas-v4_86
+  - first:
+      213: 2721413087609593404
+    second: zombie-atlas-v4_87
+  - first:
+      213: -4822704976843255082
+    second: zombie-atlas-v4_88
+  - first:
+      213: -1025643238644467317
+    second: zombie-atlas-v4_89
+  - first:
+      213: 5313690924206402304
+    second: zombie-atlas-v4_90
+  - first:
+      213: -8120882988783466230
+    second: zombie-atlas-v4_91
+  - first:
+      213: 231741873435905084
+    second: zombie-atlas-v4_92
+  - first:
+      213: 1606342429597819770
+    second: zombie-atlas-v4_93
+  - first:
+      213: 2580583645058636320
+    second: zombie-atlas-v4_94
+  - first:
+      213: -5843194402366933061
+    second: zombie-atlas-v4_95
+  - first:
+      213: 4884900610991475395
+    second: zombie-atlas-v4_96
+  - first:
+      213: 5270167870083907747
+    second: zombie-atlas-v4_97
+  - first:
+      213: -4343849791899005306
+    second: zombie-atlas-v4_98
+  - first:
+      213: -5738905803459268202
+    second: zombie-atlas-v4_99
+  - first:
+      213: 679342022462296461
+    second: zombie-atlas-v4_100
+  - first:
+      213: -978952383899243421
+    second: zombie-atlas-v4_101
+  - first:
+      213: -2987784745123837266
+    second: zombie-atlas-v4_102
+  - first:
+      213: -33939630966155831
+    second: zombie-atlas-v4_103
+  - first:
+      213: -5622029263298171050
+    second: zombie-atlas-v4_104
+  - first:
+      213: 7069352536071648389
+    second: zombie-atlas-v4_105
+  - first:
+      213: -1622003083513453686
+    second: zombie-atlas-v4_106
+  - first:
+      213: -2761729917485181181
+    second: zombie-atlas-v4_107
+  - first:
+      213: 8840434920960898853
+    second: zombie-atlas-v4_108
+  - first:
+      213: 4295121033735099131
+    second: zombie-atlas-v4_109
+  - first:
+      213: -5440601763749549468
+    second: zombie-atlas-v4_110
+  - first:
+      213: -2304922803834266661
+    second: zombie-atlas-v4_111
+  - first:
+      213: 6102385179828808810
+    second: zombie-atlas-v4_112
+  - first:
+      213: -4281106002824212911
+    second: zombie-atlas-v4_113
+  - first:
+      213: 895281434215626164
+    second: zombie-atlas-v4_114
+  - first:
+      213: -4809570787553562417
+    second: zombie-atlas-v4_115
+  - first:
+      213: -2075039596386233281
+    second: zombie-atlas-v4_116
+  - first:
+      213: -3681723599166788488
+    second: zombie-atlas-v4_117
+  - first:
+      213: -1348742240313642801
+    second: zombie-atlas-v4_118
+  - first:
+      213: -385193021796084508
+    second: zombie-atlas-v4_119
+  - first:
+      213: -6469822011489547402
+    second: zombie-atlas-v4_120
+  - first:
+      213: -4307290514049856429
+    second: zombie-atlas-v4_121
+  - first:
+      213: -2297815386424578435
+    second: zombie-atlas-v4_122
+  - first:
+      213: 3283244432385643207
+    second: zombie-atlas-v4_123
+  - first:
+      213: 415250809181939135
+    second: zombie-atlas-v4_124
+  - first:
+      213: 6434162913661698169
+    second: zombie-atlas-v4_125
+  - first:
+      213: 4841553580847656721
+    second: zombie-atlas-v4_126
+  - first:
+      213: -538955215682725885
+    second: zombie-atlas-v4_127
+  - first:
+      213: 541428945574760175
+    second: zombie-atlas-v4_128
+  - first:
+      213: -2268737973246630358
+    second: zombie-atlas-v4_129
+  - first:
+      213: 7136061904400159407
+    second: zombie-atlas-v4_130
+  - first:
+      213: 9084175506502532468
+    second: zombie-atlas-v4_131
+  - first:
+      213: -909309486052972006
+    second: zombie-atlas-v4_132
+  - first:
+      213: 4187400878272419289
+    second: zombie-atlas-v4_133
+  - first:
+      213: 2626589362111170924
+    second: zombie-atlas-v4_134
+  - first:
+      213: -867230629698188946
+    second: zombie-atlas-v4_135
+  - first:
+      213: -3879865350819127407
+    second: zombie-atlas-v4_136
+  - first:
+      213: -7882397009392099486
+    second: zombie-atlas-v4_137
+  - first:
+      213: 7937978353295599428
+    second: zombie-atlas-v4_138
+  - first:
+      213: -6524281542055260676
+    second: zombie-atlas-v4_139
+  - first:
+      213: 5474241770802862254
+    second: zombie-atlas-v4_140
+  - first:
+      213: -4606556746885424307
+    second: zombie-atlas-v4_141
+  - first:
+      213: 7058226055662278155
+    second: zombie-atlas-v4_142
+  - first:
+      213: -4476740600623681494
+    second: zombie-atlas-v4_143
+  - first:
+      213: -322602716686719418
+    second: zombie-atlas-v4_144
+  - first:
+      213: 5871618854671810315
+    second: zombie-atlas-v4_145
+  - first:
+      213: -5082561216877660717
+    second: zombie-atlas-v4_146
+  - first:
+      213: -3852873525524707528
+    second: zombie-atlas-v4_147
+  - first:
+      213: 5100452100092182147
+    second: zombie-atlas-v4_148
+  - first:
+      213: 8860434618848249103
+    second: zombie-atlas-v4_149
+  - first:
+      213: 3583274713639106887
+    second: zombie-atlas-v4_150
+  - first:
+      213: 8787196987036322587
+    second: zombie-atlas-v4_151
+  - first:
+      213: 5261757414311684973
+    second: zombie-atlas-v4_152
+  - first:
+      213: 902747983400620258
+    second: zombie-atlas-v4_153
+  - first:
+      213: -6923481944095896926
+    second: zombie-atlas-v4_154
+  - first:
+      213: 3969038990195649872
+    second: zombie-atlas-v4_155
+  - first:
+      213: 6417125541722903039
+    second: zombie-atlas-v4_156
+  - first:
+      213: -701388596089753479
+    second: zombie-atlas-v4_157
+  - first:
+      213: 14462224196397366
+    second: zombie-atlas-v4_158
+  - first:
+      213: 4632582551141574472
+    second: zombie-atlas-v4_159
+  - first:
+      213: -949187737773088065
+    second: zombie-atlas-v4_160
+  - first:
+      213: -8923968399627698002
+    second: zombie-atlas-v4_161
+  - first:
+      213: 3965874161256791678
+    second: zombie-atlas-v4_162
+  - first:
+      213: 628070273772672009
+    second: zombie-atlas-v4_163
+  - first:
+      213: -3518847463641050797
+    second: zombie-atlas-v4_164
+  - first:
+      213: 1478433236370440896
+    second: zombie-atlas-v4_165
+  - first:
+      213: 7209067384413209436
+    second: zombie-atlas-v4_166
+  - first:
+      213: 6676973502224839398
+    second: zombie-atlas-v4_167
+  - first:
+      213: -3154559588617484120
+    second: zombie-atlas-v4_168
+  - first:
+      213: -5306510087602410089
+    second: zombie-atlas-v4_169
+  - first:
+      213: -3332094473627854231
+    second: zombie-atlas-v4_170
+  - first:
+      213: -2766428939614515406
+    second: zombie-atlas-v4_171
+  - first:
+      213: -8846179968949940448
+    second: zombie-atlas-v4_172
+  - first:
+      213: 3286662945369658553
+    second: zombie-atlas-v4_173
+  - first:
+      213: 912663690789147271
+    second: zombie-atlas-v4_174
+  - first:
+      213: -579108205120477398
+    second: zombie-atlas-v4_175
+  - first:
+      213: 2964980195801971408
+    second: zombie-atlas-v4_176
+  - first:
+      213: 2584671792725717007
+    second: zombie-atlas-v4_177
+  - first:
+      213: 5639526792988548279
+    second: zombie-atlas-v4_178
+  - first:
+      213: 3492169568505753957
+    second: zombie-atlas-v4_179
+  - first:
+      213: 5441180267185714115
+    second: zombie-atlas-v4_180
+  - first:
+      213: -431140664626124212
+    second: zombie-atlas-v4_181
+  - first:
+      213: 237848451397622850
+    second: zombie-atlas-v4_182
+  - first:
+      213: 4933668869289967519
+    second: zombie-atlas-v4_183
+  - first:
+      213: 1944798620190323637
+    second: zombie-atlas-v4_184
+  - first:
+      213: -8848957087587292005
+    second: zombie-atlas-v4_185
+  - first:
+      213: -1555879897939481456
+    second: zombie-atlas-v4_186
+  - first:
+      213: 5508739224362166077
+    second: zombie-atlas-v4_187
+  - first:
+      213: -3672284019368583466
+    second: zombie-atlas-v4_188
+  - first:
+      213: 8953505553575913968
+    second: zombie-atlas-v4_189
+  - first:
+      213: -4259596910401560819
+    second: zombie-atlas-v4_190
+  - first:
+      213: -950785311231467840
+    second: zombie-atlas-v4_191
+  - first:
+      213: -7625759954265097614
+    second: zombie-atlas-v4_192
+  - first:
+      213: 2942962194981774094
+    second: zombie-atlas-v4_193
+  - first:
+      213: 9102505302212371374
+    second: zombie-atlas-v4_194
+  - first:
+      213: 695219631385856057
+    second: zombie-atlas-v4_195
+  - first:
+      213: 7128430550755267566
+    second: zombie-atlas-v4_196
+  - first:
+      213: 9082445086355889078
+    second: zombie-atlas-v4_197
+  - first:
+      213: -4157287778755786776
+    second: zombie-atlas-v4_198
+  - first:
+      213: 1385905304129774845
+    second: zombie-atlas-v4_199
+  - first:
+      213: 1492843758343594107
+    second: zombie-atlas-v4_200
+  - first:
+      213: -5625723043130086937
+    second: zombie-atlas-v4_201
+  - first:
+      213: 2046927031766706007
+    second: zombie-atlas-v4_202
+  - first:
+      213: 1458248763180598609
+    second: zombie-atlas-v4_203
+  - first:
+      213: -7428132107322135767
+    second: zombie-atlas-v4_204
+  - first:
+      213: -696626150649305538
+    second: zombie-atlas-v4_205
+  - first:
+      213: 2136271479349441522
+    second: zombie-atlas-v4_206
+  - first:
+      213: 7453987787996776429
+    second: zombie-atlas-v4_207
+  - first:
+      213: 167655249269655009
+    second: zombie-atlas-v4_208
+  - first:
+      213: 6942947397136301420
+    second: zombie-atlas-v4_209
+  - first:
+      213: -933625592390405426
+    second: zombie-atlas-v4_210
+  - first:
+      213: -4072200508161087525
+    second: zombie-atlas-v4_211
+  - first:
+      213: 6008016925076581306
+    second: zombie-atlas-v4_212
+  - first:
+      213: 8308876910025382353
+    second: zombie-atlas-v4_213
+  - first:
+      213: 5114181830401831924
+    second: zombie-atlas-v4_214
+  - first:
+      213: -4194767693368598255
+    second: zombie-atlas-v4_215
+  - first:
+      213: -7390059647828424644
+    second: zombie-atlas-v4_216
+  - first:
+      213: 270981219736052771
+    second: zombie-atlas-v4_217
+  - first:
+      213: 6399125207628341242
+    second: zombie-atlas-v4_218
+  - first:
+      213: 7084497279155176436
+    second: zombie-atlas-v4_219
+  - first:
+      213: -3584292698009526677
+    second: zombie-atlas-v4_220
+  - first:
+      213: 978386300671919690
+    second: zombie-atlas-v4_221
+  - first:
+      213: -2653413709815084872
+    second: zombie-atlas-v4_222
+  - first:
+      213: -9044169378412881328
+    second: zombie-atlas-v4_223
+  - first:
+      213: 9059708061605838772
+    second: zombie-atlas-v4_224
+  - first:
+      213: -5113647941909720662
+    second: zombie-atlas-v4_225
+  - first:
+      213: 8463030150368461700
+    second: zombie-atlas-v4_226
+  - first:
+      213: -5033693308195585898
+    second: zombie-atlas-v4_227
+  - first:
+      213: -40652583355737882
+    second: zombie-atlas-v4_228
+  - first:
+      213: -6228521549384186287
+    second: zombie-atlas-v4_229
+  - first:
+      213: 3699591241644744993
+    second: zombie-atlas-v4_230
+  - first:
+      213: -3930421524588917923
+    second: zombie-atlas-v4_231
+  - first:
+      213: -5041680504397258146
+    second: zombie-atlas-v4_232
+  - first:
+      213: -9047559887388146689
+    second: zombie-atlas-v4_233
+  - first:
+      213: -4808341723730109322
+    second: zombie-atlas-v4_234
+  - first:
+      213: -628348920632506741
+    second: zombie-atlas-v4_235
+  - first:
+      213: -6787097202584185705
+    second: zombie-atlas-v4_236
+  - first:
+      213: 8733330695085633017
+    second: zombie-atlas-v4_237
+  - first:
+      213: 8575211280624803525
+    second: zombie-atlas-v4_238
+  - first:
+      213: 7614315442353697238
+    second: zombie-atlas-v4_239
+  - first:
+      213: -264030464058176867
+    second: zombie-atlas-v4_240
+  - first:
+      213: -4617253335449107974
+    second: zombie-atlas-v4_241
+  - first:
+      213: -1695373330437634568
+    second: zombie-atlas-v4_242
+  - first:
+      213: 2674685391185335883
+    second: zombie-atlas-v4_243
+  - first:
+      213: 2471404747886945219
+    second: zombie-atlas-v4_244
+  - first:
+      213: 8452278836524524198
+    second: zombie-atlas-v4_245
+  - first:
+      213: 2549949127963781217
+    second: zombie-atlas-v4_246
+  - first:
+      213: 7355742785176199426
+    second: zombie-atlas-v4_247
+  - first:
+      213: -7679862829081617831
+    second: zombie-atlas-v4_248
+  - first:
+      213: 7119974354222499771
+    second: zombie-atlas-v4_249
+  - first:
+      213: 6809196002086884292
+    second: zombie-atlas-v4_250
+  - first:
+      213: 61109697827117508
+    second: zombie-atlas-v4_251
+  - first:
+      213: -904588840565072896
+    second: zombie-atlas-v4_252
+  - first:
+      213: 7655913485795281564
+    second: zombie-atlas-v4_253
+  - first:
+      213: -8078767285415717361
+    second: zombie-atlas-v4_254
+  - first:
+      213: 8853043477011414180
+    second: zombie-atlas-v4_255
+  - first:
+      213: 3341304652379555482
+    second: zombie-atlas-v4_256
+  - first:
+      213: -7940838959463755766
+    second: zombie-atlas-v4_257
+  - first:
+      213: 4727042935660412723
+    second: zombie-atlas-v4_258
+  - first:
+      213: -3415081936205166472
+    second: zombie-atlas-v4_259
+  - first:
+      213: -6663757985822339709
+    second: zombie-atlas-v4_260
+  - first:
+      213: -160045556952807077
+    second: zombie-atlas-v4_261
+  - first:
+      213: 5616784467687186761
+    second: zombie-atlas-v4_262
+  - first:
+      213: 8704487791240223411
+    second: zombie-atlas-v4_263
+  - first:
+      213: -4096606124867618782
+    second: zombie-atlas-v4_264
+  - first:
+      213: 8881747527837572811
+    second: zombie-atlas-v4_265
+  - first:
+      213: -8606841109307135443
+    second: zombie-atlas-v4_266
+  - first:
+      213: -2687973513178036824
+    second: zombie-atlas-v4_267
+  - first:
+      213: 4514940127981136367
+    second: zombie-atlas-v4_268
+  - first:
+      213: -2982509423292511941
+    second: zombie-atlas-v4_269
+  - first:
+      213: -8963604044584865935
+    second: zombie-atlas-v4_270
+  - first:
+      213: -6938488019207923665
+    second: zombie-atlas-v4_271
+  - first:
+      213: -5071747416538260684
+    second: zombie-atlas-v4_272
+  - first:
+      213: -1395420933214044525
+    second: zombie-atlas-v4_273
+  - first:
+      213: 1738526688084205059
+    second: zombie-atlas-v4_274
+  - first:
+      213: -6987880198851756819
+    second: zombie-atlas-v4_275
+  - first:
+      213: -4597861077343349868
+    second: zombie-atlas-v4_276
+  - first:
+      213: 748367926671590320
+    second: zombie-atlas-v4_277
+  - first:
+      213: -5295158498473019844
+    second: zombie-atlas-v4_278
+  - first:
+      213: 890177463053075267
+    second: zombie-atlas-v4_279
+  - first:
+      213: 1350812826698642856
+    second: zombie-atlas-v4_280
+  - first:
+      213: 6882341583441436620
+    second: zombie-atlas-v4_281
+  - first:
+      213: 5203613217812778297
+    second: zombie-atlas-v4_282
+  - first:
+      213: 9102662986787930953
+    second: zombie-atlas-v4_283
+  - first:
+      213: -2041402846683493569
+    second: zombie-atlas-v4_284
+  - first:
+      213: 5645476875720823233
+    second: zombie-atlas-v4_285
+  - first:
+      213: 7242549428139721849
+    second: zombie-atlas-v4_286
+  - first:
+      213: -4970459025206737547
+    second: zombie-atlas-v4_287
+  - first:
+      213: -5094130600119356653
+    second: zombie-atlas-v4_288
+  - first:
+      213: 9091622862861053777
+    second: zombie-atlas-v4_289
+  - first:
+      213: -1051923533348209782
+    second: zombie-atlas-v4_290
+  - first:
+      213: 4966839622585586449
+    second: zombie-atlas-v4_291
+  - first:
+      213: 43699861562194154
+    second: zombie-atlas-v4_292
+  - first:
+      213: 6674377808320417956
+    second: zombie-atlas-v4_293
+  - first:
+      213: -7224374852454770692
+    second: zombie-atlas-v4_294
+  - first:
+      213: 3499176158910488033
+    second: zombie-atlas-v4_295
+  - first:
+      213: 3243116531118369957
+    second: zombie-atlas-v4_296
+  - first:
+      213: -1451220556228291477
+    second: zombie-atlas-v4_297
+  - first:
+      213: -2883972954471990482
+    second: zombie-atlas-v4_298
+  - first:
+      213: 5565026409090019173
+    second: zombie-atlas-v4_299
+  - first:
+      213: 1957165265504326412
+    second: zombie-atlas-v4_300
+  - first:
+      213: -801171056198689129
+    second: zombie-atlas-v4_301
+  - first:
+      213: 59622015591390043
+    second: zombie-atlas-v4_302
+  - first:
+      213: -7235026589812755350
+    second: zombie-atlas-v4_303
+  - first:
+      213: -5482626255402961064
+    second: zombie-atlas-v4_304
+  - first:
+      213: 6482154212238291849
+    second: zombie-atlas-v4_305
+  - first:
+      213: 6740229282343825728
+    second: zombie-atlas-v4_306
+  - first:
+      213: 8152160734594443489
+    second: zombie-atlas-v4_307
+  - first:
+      213: -8931299202739539574
+    second: zombie-atlas-v4_308
+  - first:
+      213: -8222458410168289974
+    second: zombie-atlas-v4_309
+  - first:
+      213: -1837644905610847640
+    second: zombie-atlas-v4_310
+  - first:
+      213: -3798421585993367295
+    second: zombie-atlas-v4_311
+  - first:
+      213: -43078767286900108
+    second: zombie-atlas-v4_312
+  - first:
+      213: -6666845922395177892
+    second: zombie-atlas-v4_313
+  - first:
+      213: -6838456675361824171
+    second: zombie-atlas-v4_314
+  - first:
+      213: -8102914254869469927
+    second: zombie-atlas-v4_315
+  - first:
+      213: -6657523049787082822
+    second: zombie-atlas-v4_316
+  - first:
+      213: 1194041325660193641
+    second: zombie-atlas-v4_317
+  - first:
+      213: -8172495688232330880
+    second: zombie-atlas-v4_318
+  - first:
+      213: -4092164721231057713
+    second: zombie-atlas-v4_319
+  - first:
+      213: 1337754594469717716
+    second: zombie-atlas-v4_320
+  - first:
+      213: -6596622596941502797
+    second: zombie-atlas-v4_321
+  - first:
+      213: 5541231969428541749
+    second: zombie-atlas-v4_322
+  - first:
+      213: 5893007878209108976
+    second: zombie-atlas-v4_323
+  - first:
+      213: 8465815830488513159
+    second: zombie-atlas-v4_324
+  - first:
+      213: 6259616911868037043
+    second: zombie-atlas-v4_325
+  - first:
+      213: -8111562850606826821
+    second: zombie-atlas-v4_326
+  - first:
+      213: 297050403719961332
+    second: zombie-atlas-v4_327
+  - first:
+      213: 852001106971404854
+    second: zombie-atlas-v4_328
+  - first:
+      213: 5078054417091440352
+    second: zombie-atlas-v4_329
+  - first:
+      213: 3932648954213612808
+    second: zombie-atlas-v4_330
+  - first:
+      213: -406203809513091167
+    second: zombie-atlas-v4_331
+  - first:
+      213: -1026842878159893598
+    second: zombie-atlas-v4_332
+  - first:
+      213: -3365179319151330028
+    second: zombie-atlas-v4_333
+  - first:
+      213: 1874960878616259907
+    second: zombie-atlas-v4_334
+  - first:
+      213: 7999241804400085288
+    second: zombie-atlas-v4_335
+  - first:
+      213: -711502116975967125
+    second: zombie-atlas-v4_336
+  - first:
+      213: -7977466160667992934
+    second: zombie-atlas-v4_337
+  - first:
+      213: 3142307586077509733
+    second: zombie-atlas-v4_338
+  - first:
+      213: -4387369930117599277
+    second: zombie-atlas-v4_339
+  - first:
+      213: -1890617947226444876
+    second: zombie-atlas-v4_340
+  - first:
+      213: 8625028147790143403
+    second: zombie-atlas-v4_341
+  - first:
+      213: 7247440687217182563
+    second: zombie-atlas-v4_342
+  - first:
+      213: -2414654663173140228
+    second: zombie-atlas-v4_343
+  - first:
+      213: 1266078990506966993
+    second: zombie-atlas-v4_344
+  - first:
+      213: 4540746946645085996
+    second: zombie-atlas-v4_345
+  - first:
+      213: 2307504616896983549
+    second: zombie-atlas-v4_346
+  - first:
+      213: -6811981566153218965
+    second: zombie-atlas-v4_347
+  - first:
+      213: 4030307400951907954
+    second: zombie-atlas-v4_348
+  - first:
+      213: 3635499232115898710
+    second: zombie-atlas-v4_349
+  - first:
+      213: -8110949441439940628
+    second: zombie-atlas-v4_350
+  - first:
+      213: 325161636804159049
+    second: zombie-atlas-v4_351
+  - first:
+      213: -6749747165050443248
+    second: zombie-atlas-v4_352
+  - first:
+      213: 1226337292719298730
+    second: zombie-atlas-v4_353
+  - first:
+      213: 7912758003141040231
+    second: zombie-atlas-v4_354
+  - first:
+      213: -6877213025842519161
+    second: zombie-atlas-v4_355
+  - first:
+      213: 4598538138415609518
+    second: zombie-atlas-v4_356
+  - first:
+      213: 8134513886048173558
+    second: zombie-atlas-v4_357
+  - first:
+      213: -4125255331636019343
+    second: zombie-atlas-v4_358
+  - first:
+      213: -3789671958205854102
+    second: zombie-atlas-v4_359
+  - first:
+      213: 1545081527832127722
+    second: zombie-atlas-v4_360
+  - first:
+      213: -9031940528096599390
+    second: zombie-atlas-v4_361
+  - first:
+      213: 124314750988735415
+    second: zombie-atlas-v4_362
+  - first:
+      213: -3996171293885965888
+    second: zombie-atlas-v4_363
+  - first:
+      213: -4027066263741069356
+    second: zombie-atlas-v4_364
+  - first:
+      213: -5304349791370502032
+    second: zombie-atlas-v4_365
+  - first:
+      213: 7281812514562897851
+    second: zombie-atlas-v4_366
+  - first:
+      213: -8997751033717946284
+    second: zombie-atlas-v4_367
+  - first:
+      213: -38059834241891941
+    second: zombie-atlas-v4_368
+  - first:
+      213: -1976119288753867427
+    second: zombie-atlas-v4_369
+  - first:
+      213: 1005691098464686053
+    second: zombie-atlas-v4_370
+  - first:
+      213: 6071771173349842783
+    second: zombie-atlas-v4_371
+  - first:
+      213: 2133677767930851324
+    second: zombie-atlas-v4_372
+  - first:
+      213: 3327376740045482585
+    second: zombie-atlas-v4_373
+  - first:
+      213: 3209782633578918259
+    second: zombie-atlas-v4_374
+  - first:
+      213: 2054219223323759154
+    second: zombie-atlas-v4_375
+  - first:
+      213: -2722679439595648447
+    second: zombie-atlas-v4_376
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 160
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 2
+    compressionQuality: 100
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: zombie-idle-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e2979118ac7bc40a29be3306af30abe
+      internalID: -837490029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-idle-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c92a82ca1ee7acba9459185cab44bf5
+      internalID: 960475562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-idle-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb259d956d8e58a3d041daaf05b61f6
+      internalID: 1603250668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-idle-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f7c45f006e00a2ec1e7beacba78a4c5
+      internalID: 1490337354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-idle-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0240d8ff48ccf2826b52a004309a406
+      internalID: 554943675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-idle-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2240
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 261d173608108e6200baad7ea49f8120
+      internalID: -1899153472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-happy-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70aeabad758c5e15bb5ce0b803d28ea2
+      internalID: 1131505611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-happy-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbb7e645699b888a951e3a242d00512c
+      internalID: 372735965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-happy-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea2b7ee061f6479f7aab30c2d6642265
+      internalID: 1820563670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-happy-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea6767da4bbe8da3076a4fd9ff6076b5
+      internalID: 1398306301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-happy-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef060a1a932a96fbe021988af7f43c63
+      internalID: -1477834810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-happy-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1920
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b57c7e79e509c6e81f53c9c1fcfee127
+      internalID: -1485095485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-cry-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d014d69826f2701c8b3d4e59126fabe7
+      internalID: -1965026774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-cry-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f21e51c22871a2d3e1969d20a3768273
+      internalID: 1772187757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-cry-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cbb2957d9ad041889356e7d3ee216d1
+      internalID: 671010244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-cry-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09857f7427446f37dcbfbeebff328426
+      internalID: 1543564148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-cry-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a6b3d791de0cbdd286999101e8102e
+      internalID: 1436168178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-cry-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1600
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d3c4a22a77c34023222eacc6acc817
+      internalID: -1435065494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b512f1d57fc79feca6491c6921e86515
+      internalID: 1570596392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a7bccdfbef5d39ec0c19edff447cb4
+      internalID: 1025886806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4a738f349741e7badd20138b07a4859
+      internalID: 1171899692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8054aea67a1bfbdd821d89ce43420e44
+      internalID: -1790342501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471a6ecf12ea350b1189f24e0c3259b1
+      internalID: 484946320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 878c4029d00d664f2dfec2be5e5e49dc
+      internalID: 1148751106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa691f19f5db08f46d34ef0cd06543ac
+      internalID: -136004065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-walk-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b276b91aff4ad598edac26579e269e2
+      internalID: 1855232000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-attack-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 762c8eb14ddec4d1c1e6b3857a901b3c
+      internalID: 175320596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-attack-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d7d053b8442bea833b3b2311c92fdd2
+      internalID: -1163535685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-attack-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e77ea734a59cde133df6dd12026c2b54
+      internalID: 648426227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-attack-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3838e733b4394a74e7464f7fa6364180
+      internalID: 1800261744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-attack-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3a12b781b4ca5b43906af9f4d3ff62
+      internalID: -1810114410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-attack-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8b3bb03c48cad802614e51de400570e
+      internalID: -2129922903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-jump-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d07ccb4f5076262f1f6b4463b5944d1b
+      internalID: 941819570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-jump-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d196b9966cb3af7fd120b2d83e6fd57b
+      internalID: 912153653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-jump-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6112aac91549feb1288e1b12456fa9f
+      internalID: 600638837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-jump-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dccdc4d1941383a7fc0f86c125797032
+      internalID: -213293583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-jump-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70444874fe1474896080d154340efaca
+      internalID: 1674111609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-jump-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 002cba12eb46f2a68dfa13fcc6c579c0
+      internalID: -1961159158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1104d6e54cc9691fb63bfdb00e33e1b
+      internalID: -433520915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f96682a1a439e99daee9cbe3a3523c
+      internalID: -730839026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90277dab1f85d55d13fcb17bdd5c663c
+      internalID: 568299548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7446296f3f90627bf00ab979ec9c2dea
+      internalID: -907519147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22247e1c4f62f8cf5fc8c7e1ef06d28e
+      internalID: 1719222361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc5fc70e809700b8c14015de0cf0dc7
+      internalID: 385641004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaa9f04824c38b7b94d5211356b94e2f
+      internalID: 1576269808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-hit-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0594c5837ea565db3331be0045a0b24
+      internalID: -2098899208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6af106436fae895628ce2070240a8a43
+      internalID: 1646219952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd8199ff5f704f757ea6324829514a58
+      internalID: 204432851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-2
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1313a37efe0d6958d4a63c083f3867f7
+      internalID: -1669766136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94db6e13b8bedf5337f75f769541b934
+      internalID: -1271115256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-4
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddc1f9f1e9ce99cf65230bdfe02110c
+      internalID: -1055536957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-5
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1594f25ede21c94507eca76a6ec116f7
+      internalID: -1242117082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-6
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48ce8eb2327fd0167204b8f566c473c5
+      internalID: -1534097414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: zombie-death-7
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 379627db5952845f08d70346dbc5c7f7
+      internalID: 1632581167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7493420ae347f64488155a1b97059ba2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      zombie-attack-0: 175320596
+      zombie-attack-1: -1163535685
+      zombie-attack-2: 648426227
+      zombie-attack-3: 1800261744
+      zombie-attack-4: -1810114410
+      zombie-attack-5: -2129922903
+      zombie-cry-0: -1965026774
+      zombie-cry-1: 1772187757
+      zombie-cry-2: 671010244
+      zombie-cry-3: 1543564148
+      zombie-cry-4: 1436168178
+      zombie-cry-5: -1435065494
+      zombie-death-0: 1646219952
+      zombie-death-1: 204432851
+      zombie-death-2: -1669766136
+      zombie-death-3: -1271115256
+      zombie-death-4: -1055536957
+      zombie-death-5: -1242117082
+      zombie-death-6: -1534097414
+      zombie-death-7: 1632581167
+      zombie-happy-0: 1131505611
+      zombie-happy-1: 372735965
+      zombie-happy-2: 1820563670
+      zombie-happy-3: 1398306301
+      zombie-happy-4: -1477834810
+      zombie-happy-5: -1485095485
+      zombie-hit-0: -433520915
+      zombie-hit-1: -730839026
+      zombie-hit-2: 568299548
+      zombie-hit-3: -907519147
+      zombie-hit-4: 1719222361
+      zombie-hit-5: 385641004
+      zombie-hit-6: 1576269808
+      zombie-hit-7: -2098899208
+      zombie-idle-0: -837490029
+      zombie-idle-1: 960475562
+      zombie-idle-2: 1603250668
+      zombie-idle-3: 1490337354
+      zombie-idle-4: 554943675
+      zombie-idle-5: -1899153472
+      zombie-jump-0: 941819570
+      zombie-jump-1: 912153653
+      zombie-jump-2: 600638837
+      zombie-jump-3: -213293583
+      zombie-jump-4: 1674111609
+      zombie-jump-5: -1961159158
+      zombie-walk-0: 1570596392
+      zombie-walk-1: 1025886806
+      zombie-walk-2: 1171899692
+      zombie-walk-3: -1790342501
+      zombie-walk-4: 484946320
+      zombie-walk-5: 1148751106
+      zombie-walk-6: -136004065
+      zombie-walk-7: 1855232000
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 430490
+  packageName: Little Monsters - Character Pack 01
+  packageVersion: 1.0.0
+  assetPath: Assets/RubysGameStudio/Monster Atelier/Little Monsters/Character Pack
+    1/Source/zombie/zombie-atlas-v4.png
+  uploadId: 1053994
