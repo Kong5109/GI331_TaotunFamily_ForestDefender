@@ -16,6 +16,5 @@ public class TowerSO : ScriptableObject
     [field: SerializeField] public float Rate { get; private set; } = 1f;
     [field: SerializeField] public float CriRate { get; private set; } = 10f;
     [field: SerializeField] public float CriDmg { get; private set; } = 1.5f;
-    [field: SerializeField] public float DamagePerLevel { get; private set; } = 2f;
     #endregion
 }

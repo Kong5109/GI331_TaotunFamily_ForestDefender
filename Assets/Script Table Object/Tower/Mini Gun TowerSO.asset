@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e856b5ea95a374c9c02cbee6194ac7, type: 3}
+  m_Name: Mini Gun TowerSO
+  m_EditorClassIdentifier: Assembly-CSharp::TowerSO
+  <Icon>k__BackingField: {fileID: 21300000, guid: edfb9218e5492d74baa6b9334e54bda8, type: 3}
+  <TowerName>k__BackingField: Arrow_Tower
+  <Cost>k__BackingField: 10
+  <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 7f4fcfae2fa7e1942abdf41f2156714d, type: 3}
+  <BaseDamage>k__BackingField: 20
+  <Range>k__BackingField: 5
+  <Rate>k__BackingField: 1
+  <CriRate>k__BackingField: 10
+  <CriDmg>k__BackingField: 1.5

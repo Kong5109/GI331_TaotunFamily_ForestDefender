@@ -182,8 +182,10 @@ public class TowerPlacement : MonoBehaviour
 
                 if (spawnedTower.TryGetComponent<TowerSystem>(out var towerSystem))
                 {
-#warning [PENDING: Economy / MetaProgression / BuffShop] Check & deduct towerData.Cost, load tower level from JSON save, and apply initial global buffs.
-                    towerSystem.Initialize(towerData, DefaultInitialLevel);
+                    float initialLevel = PlayerSaveDataController.HasInstance
+                        ? PlayerSaveDataController.Instance.GetTowerLevel(towerData)
+                        : DefaultInitialLevel;
+                    towerSystem.Initialize(towerData, initialLevel);
                 }
             }
         }

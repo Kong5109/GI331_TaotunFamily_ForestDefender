@@ -33,12 +33,7 @@ public class Projectile : MonoBehaviour
         {
             if (!enemy.IsDead && hitEnemies.Add(enemy))
             {
-                DoDamage(enemy);
-
-                if (!IsPierce)
-                {
-                    Despawn();
-                }
+                OnEnemyHit(enemy);
             }
         }
     }
@@ -67,14 +62,14 @@ public class Projectile : MonoBehaviour
         IsPierce = isPierce;
         IsCrit = isCrit;
         CritMultiplier = critMultiplier;
-        Direction = direction.normalized;
         onDespawnCallback = returnToPoolCallback;
 
         hitEnemies.Clear();
         currentLifetime = ZeroValue;
         isInitialized = true;
 
-        RotateTowardsDirection(Direction);
+        SetDirection(direction);
+        OnInitialize();
         gameObject.SetActive(true);
     }
 
@@ -92,6 +87,35 @@ public class Projectile : MonoBehaviour
         isInitialized = false;
         gameObject.SetActive(false);
         onDespawnCallback?.Invoke(this);
+    }
+    #endregion
+
+    #region Protected Methods
+    protected virtual void OnInitialize()
+    {
+    }
+
+    protected virtual void OnEnemyHit(Enemy enemy)
+    {
+        DoDamage(enemy);
+
+        if (!IsPierce)
+        {
+            Despawn();
+        }
+    }
+
+    protected bool HasHitEnemy(Enemy enemy)
+    {
+        return enemy != null && hitEnemies.Contains(enemy);
+    }
+
+    protected void SetDirection(Vector2 newDirection)
+    {
+        if (newDirection == Vector2.zero) return;
+
+        Direction = newDirection.normalized;
+        RotateTowardsDirection(Direction);
     }
     #endregion
 

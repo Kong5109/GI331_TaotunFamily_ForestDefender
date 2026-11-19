@@ -14,6 +14,7 @@ public class TowerSystem : MonoBehaviour
     #region Variables & Properties
     [field: Header("Tower Configuration")]
     [field: SerializeField] public TowerSO StatData { get; private set; }
+    [field: SerializeField] public TowerMetaUpgradeSO MetaUpgradeData { get; private set; }
     [field: SerializeField] public Transform FirePoint { get; private set; }
     [field: SerializeField] public GameObject ProjectilePrefab { get; private set; }
     [field: SerializeField] public LayerMask EnemyLayer { get; private set; }
@@ -23,6 +24,7 @@ public class TowerSystem : MonoBehaviour
 
     [field: Header("Runtime Stats & Level")]
     [field: SerializeField] public float CurrentLevel { get; private set; } = 1f;
+    public float MetaDamageBonusPercent { get; private set; }
     public float Damage { get; private set; }
     public float Range { get; private set; }
     public float Rate { get; private set; }
@@ -128,12 +130,9 @@ public class TowerSystem : MonoBehaviour
     {
         if (StatData == null) return;
 
-        // สูตรคำนวณตามมติ Grill Me:
-        // 1. SO เป็นค่าคงที่
-        // 2. Level * DamagePerLevel แล้วมาบวกกับ BaseDamage
-        // 3. Buff เพิ่มลดเป็น %
-        float baseDamageWithLevel = StatData.BaseDamage + (CurrentLevel * StatData.DamagePerLevel);
-        Damage = baseDamageWithLevel * (PercentBase + (BuffDamage / PercentDivisor));
+        MetaDamageBonusPercent = ResolveMetaDamageBonusPercent();
+        float baseDamageWithMeta = StatData.BaseDamage * (PercentBase + (MetaDamageBonusPercent / PercentDivisor));
+        Damage = baseDamageWithMeta * (PercentBase + (BuffDamage / PercentDivisor));
 
         Range = Mathf.Max(MinRangeThreshold, StatData.Range * (PercentBase + (BuffRange / PercentDivisor)));
         Rate = Mathf.Max(MinRateThreshold, StatData.Rate * (PercentBase + (BuffRate / PercentDivisor)));
@@ -274,6 +273,27 @@ public class TowerSystem : MonoBehaviour
             session.BuffRate,
             session.BuffCriRate,
             session.BuffCriDmg);
+    }
+
+    private float ResolveMetaDamageBonusPercent()
+    {
+        if (PlayerSaveDataController.HasInstance)
+        {
+            PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
+            int metaLevel = saveController.GetTowerLevel(StatData);
+            CurrentLevel = metaLevel;
+
+            return MetaUpgradeData != null
+                ? MetaUpgradeData.GetDamageBonusPercent(metaLevel)
+                : saveController.GetTowerDamageBonusPercent(StatData);
+        }
+
+        if (MetaUpgradeData != null)
+        {
+            return MetaUpgradeData.GetDamageBonusPercent(Mathf.RoundToInt(CurrentLevel));
+        }
+
+        return ZeroValue;
     }
 
     private void InitializeContactFilter()
