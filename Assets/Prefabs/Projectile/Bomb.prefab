@@ -172,4 +172,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExplosiveProjectile
   <Speed>k__BackingField: 10
   <MaxLifetime>k__BackingField: 4
-  <ExplosionPrefab>k__BackingField: {fileID: 0}
+  <ExplosionPrefab>k__BackingField: {fileID: 3839116636899112125, guid: 02bf355964c4d4b42a287299be1d9d8a, type: 3}

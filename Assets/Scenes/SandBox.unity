@@ -14576,7 +14576,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerPlacement
   <TowersStocks>k__BackingField:
   - {fileID: 11400000, guid: f3f2e8f5a9e83914c8cedd4f5ad78b47, type: 2}
+  - {fileID: 11400000, guid: cc4218e30712857408b61b712db7b3aa, type: 2}
+  - {fileID: 11400000, guid: 0c6bbf18dd959db4ba4ef47ff3ee3d0d, type: 2}
+  - {fileID: 11400000, guid: e27a208c7de430a45afe803b38506db9, type: 2}
+  - {fileID: 11400000, guid: a5cd899a490d15c48bade570953fc6a5, type: 2}
   - {fileID: 11400000, guid: 218998a0fa7616044b72b0da0506afc7, type: 2}
+  - {fileID: 11400000, guid: f37891799b845f14ea719878576b5179, type: 2}
+  - {fileID: 11400000, guid: f0d76813c42a816418af20b909e5b5c8, type: 2}
   - {fileID: 11400000, guid: cc3466a4c4560a142948468107b73d21, type: 2}
   <randomTowers>k__BackingField:
   - {fileID: 11400000, guid: f3f2e8f5a9e83914c8cedd4f5ad78b47, type: 2}

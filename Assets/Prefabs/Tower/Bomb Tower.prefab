@@ -139,8 +139,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerSystem
   <StatData>k__BackingField: {fileID: 11400000, guid: 82c0d65483745cb48bdeb711b8511381, type: 2}
+  <MetaUpgradeData>k__BackingField: {fileID: 0}
   <FirePoint>k__BackingField: {fileID: 2486845839427139395}
-  <ProjectilePrefab>k__BackingField: {fileID: 8524538344003488225, guid: 274bbcdae0d35c4498e20a9138993c6a, type: 3}
+  <ProjectilePrefab>k__BackingField: {fileID: 8524538344003488225, guid: c4401042e2cfc474db128f00ac009c92, type: 3}
   <EnemyLayer>k__BackingField:
     serializedVersion: 2
     m_Bits: 1
