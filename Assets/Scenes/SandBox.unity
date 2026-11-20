@@ -8768,7 +8768,7 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: c276a17eee3fe0548ac431345ef3a682, type: 2}
   - serializedVersion: 2
     m_RefCount: 27
-    m_Data: {fileID: 11400000, guid: 9a0eddb2a9b61fc49bcfbb840fef21f6, type: 2}
+    m_Data: {fileID: 11400000, guid: 80ebfd04f5409734896675cf7321f5fa, type: 2}
   - serializedVersion: 2
     m_RefCount: 6
     m_Data: {fileID: 11400000, guid: c610e6100088d6e499ceda69026e5956, type: 2}
@@ -8787,7 +8787,7 @@ Tilemap:
     m_Data: {fileID: 21300000, guid: b19dc641cd515b54dba5c372d8d0a280, type: 3}
   - serializedVersion: 2
     m_RefCount: 27
-    m_Data: {fileID: 21300000, guid: adb4b502f70edee4bac8c20588de7998, type: 3}
+    m_Data: {fileID: 21300000, guid: 7d4bd27fa608f2a43b3b32f9516ebc0f, type: 3}
   - serializedVersion: 2
     m_RefCount: 6
     m_Data: {fileID: 21300000, guid: 90aefaa41d790ed4f945dd2fa3a4d350, type: 3}
@@ -10034,7 +10034,7 @@ CompositeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
+  m_GeometryType: 1
   m_GenerationType: 0
   m_EdgeRadius: 0
   m_ColliderPaths:
@@ -14587,10 +14587,10 @@ MonoBehaviour:
   <DefaultIcon>k__BackingField: {fileID: 21300000, guid: 5e486ba4a6bca564495e1d5e659b8efc, type: 3}
   <GridCellSize>k__BackingField: {x: 1, y: 1}
   <GridOffset>k__BackingField: {x: 0.5, y: 0.5}
-  <OverlapBoxSize>k__BackingField: {x: 0.9, y: 0.9}
+  <OverlapBoxSize>k__BackingField: {x: 0.8, y: 0.8}
   <UnplaceableLayer>k__BackingField:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 192
   <ValidColor>k__BackingField: {r: 0, g: 1, b: 0, a: 0.6}
   <InvalidColor>k__BackingField: {r: 1, g: 0, b: 0, a: 0.6}
 --- !u!4 &2124008354
