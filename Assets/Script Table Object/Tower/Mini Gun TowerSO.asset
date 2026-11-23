@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Mini Gun TowerSO
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
   <Icon>k__BackingField: {fileID: 21300000, guid: 0091c1de91fc78243ae24f1b3f08a57d, type: 3}
-  <TowerName>k__BackingField: Arrow_Tower
+  <TowerName>k__BackingField: Mini Gun Tower
   <Cost>k__BackingField: 10
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 8d3eefa5e0035db459f7edbb8b7c4e6a, type: 3}
   <BaseDamage>k__BackingField: 4

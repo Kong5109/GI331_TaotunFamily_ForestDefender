@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sniper TowerSO
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
   <Icon>k__BackingField: {fileID: 21300000, guid: 03c1d66610b43bc4faea79f50bc5f5c1, type: 3}
-  <TowerName>k__BackingField: Arrow_Tower
+  <TowerName>k__BackingField: Sniper Tower
   <Cost>k__BackingField: 10
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 2cf66ee6f0f62b14091f5e958f56757b, type: 3}
   <BaseDamage>k__BackingField: 20

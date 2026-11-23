@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
-/// Spawns upgrade slot UI from a template using PlayerSaveDataController.TowerUpgrades
-/// and handles Gem spending when upgrading towers.
+/// Spawns upgrade slot UI from a template using PlayerSaveDataController.TowerUpgrades,
+/// displays player Gems, and handles Gem spending when upgrading towers.
 /// </summary>
 public class TowerMetaUpgradeController : MonoBehaviour
 {
@@ -13,9 +14,14 @@ public class TowerMetaUpgradeController : MonoBehaviour
     [field: SerializeField] public Transform SlotHolder { get; private set; }
     [field: SerializeField] public TowerMetaUpgradeSlotUI SlotTemplate { get; private set; }
     [field: SerializeField] public TextMeshProUGUI PlayerGemText { get; private set; }
+    [field: SerializeField] public ScrollRect UpgradeScrollRect { get; private set; }
+
+    private const float ScrollTopNormalizedPosition = 1f;
+    private const string GemDisplayFormat = "GEM : {0:N0}";
 
     private readonly List<TowerMetaUpgradeSlotUI> _spawnedSlots = new();
     private bool _isSubscribed;
+    private bool _suppressEventRefresh;
     #endregion
 
     #region Unity Lifecycle Methods
@@ -33,6 +39,7 @@ public class TowerMetaUpgradeController : MonoBehaviour
     {
         SubscribeEvents();
         RefreshAllUI();
+        ResetScrollPosition();
     }
 
     private void OnDisable()
@@ -79,7 +86,7 @@ public class TowerMetaUpgradeController : MonoBehaviour
 
         if (PlayerGemText != null)
         {
-            PlayerGemText.text = currentGem.ToString();
+            PlayerGemText.text = string.Format(GemDisplayFormat, currentGem);
         }
 
         for (int i = 0; i < _spawnedSlots.Count; i++)
@@ -90,6 +97,17 @@ public class TowerMetaUpgradeController : MonoBehaviour
             int currentLevel = saveController.GetTowerLevel(slot.UpgradeData.TowerId);
             slot.Refresh(currentLevel, currentGem);
         }
+    }
+
+    /// <summary>
+    /// Resets the upgrade ScrollRect back to the top.
+    /// </summary>
+    public void ResetScrollPosition()
+    {
+        if (UpgradeScrollRect == null) return;
+
+        Canvas.ForceUpdateCanvases();
+        UpgradeScrollRect.verticalNormalizedPosition = ScrollTopNormalizedPosition;
     }
     #endregion
 
@@ -163,16 +181,27 @@ public class TowerMetaUpgradeController : MonoBehaviour
     {
         if (upgradeData == null) return;
 
-        PlayerSaveDataController.Instance.TryUpgradeTower(upgradeData);
+        _suppressEventRefresh = true;
+        bool upgraded = PlayerSaveDataController.Instance.TryUpgradeTower(upgradeData);
+        _suppressEventRefresh = false;
+
+        if (upgraded)
+        {
+            RefreshAllUI();
+        }
     }
 
     private void HandleGemChanged(int _)
     {
+        if (_suppressEventRefresh) return;
+
         RefreshAllUI();
     }
 
     private void HandleTowerLevelChanged(string _, int __)
     {
+        if (_suppressEventRefresh) return;
+
         RefreshAllUI();
     }
     #endregion

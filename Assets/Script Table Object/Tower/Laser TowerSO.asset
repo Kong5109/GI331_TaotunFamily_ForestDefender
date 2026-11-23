@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Laser TowerSO
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
   <Icon>k__BackingField: {fileID: 21300000, guid: 066d84dd49fa63440b32b3a2a8ea1a3c, type: 3}
-  <TowerName>k__BackingField: Laser_Tower
+  <TowerName>k__BackingField: Laser Tower
   <Cost>k__BackingField: 10
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 8a2180bfcb5b7534fb9cdbf3b18580ce, type: 3}
   <BaseDamage>k__BackingField: 20

@@ -172,6 +172,28 @@ public class PlayerSaveDataController : MonoBehaviour
         return true;
     }
 
+    public bool HasAnyAffordableUpgrade()
+    {
+        EnsureDataLoaded();
+        int currentGem = saveData.Gem;
+
+        for (int i = 0; i < TowerUpgrades.Count; i++)
+        {
+            TowerMetaUpgradeSO upgradeData = TowerUpgrades[i];
+            if (upgradeData == null || string.IsNullOrEmpty(upgradeData.TowerId)) continue;
+
+            int currentLevel = GetTowerLevel(upgradeData.TowerId);
+            if (upgradeData.IsMaxLevel(currentLevel)) continue;
+
+            if (currentGem >= upgradeData.GetUpgradeCost(currentLevel))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void SaveData()
     {
         if (string.IsNullOrEmpty(saveFilePath))

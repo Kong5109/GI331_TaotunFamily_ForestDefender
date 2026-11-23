@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bomb TowerSO
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
   <Icon>k__BackingField: {fileID: 21300000, guid: 338d4587fcf15434daac2041e0e7d94f, type: 3}
-  <TowerName>k__BackingField: Bomb_Tower
+  <TowerName>k__BackingField: Bomb Tower
   <Cost>k__BackingField: 10
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: b04a7545614c9ae4b97b056e7e0fbdfc, type: 3}
   <BaseDamage>k__BackingField: 20
