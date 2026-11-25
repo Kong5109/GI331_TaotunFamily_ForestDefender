@@ -14,6 +14,7 @@ public class TowerSaveEntry
 public class PlayerSaveData
 {
     public int Gem;
+    public bool HasDoubleGem;
     public List<TowerSaveEntry> TowerLevels = new();
 }
 
@@ -46,8 +47,10 @@ public class PlayerSaveDataController : MonoBehaviour
     [field: SerializeField] public List<TowerMetaUpgradeSO> TowerUpgrades { get; private set; } = new();
 
     public int Gem => saveData != null ? saveData.Gem : MinValue;
+    public bool HasDoubleGem => saveData != null && saveData.HasDoubleGem;
 
     public event Action<int> OnGemChanged;
+    public event Action<bool> OnDoubleGemChanged;
     public event Action<string, int> OnTowerLevelChanged;
 
     private const string SaveFileName = "player_save.json";
@@ -122,6 +125,16 @@ public class PlayerSaveDataController : MonoBehaviour
         SaveData();
         OnGemChanged?.Invoke(saveData.Gem);
         return true;
+    }
+
+    public void UnlockDoubleGem()
+    {
+        EnsureDataLoaded();
+        if (saveData.HasDoubleGem) return;
+
+        saveData.HasDoubleGem = true;
+        SaveData();
+        OnDoubleGemChanged?.Invoke(true);
     }
 
     public int GetTowerLevel(TowerSO tower)
@@ -247,6 +260,7 @@ public class PlayerSaveDataController : MonoBehaviour
         towerLevelLookup.Clear();
         SaveData();
         OnGemChanged?.Invoke(saveData.Gem);
+        OnDoubleGemChanged?.Invoke(false);
     }
     #endregion
 

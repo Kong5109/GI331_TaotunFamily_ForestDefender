@@ -50,6 +50,7 @@ public class GameReward : MonoBehaviour
     private const float MinRatio = 0f;
     private const float MaxRatio = 1f;
     private const int ZeroGem = 0;
+    private const int DoubleGemMultiplier = 2;
     #endregion
 
     #region Unity Lifecycle Methods
@@ -150,7 +151,10 @@ public class GameReward : MonoBehaviour
     private int ApplyReward(int gemAmount, bool isVictory)
     {
         HasGrantedReward = true;
-        LastGrantedGem = Mathf.Max(ZeroGem, gemAmount);
+        int finalGem = PlayerSaveDataController.Instance.HasDoubleGem
+            ? gemAmount * DoubleGemMultiplier
+            : gemAmount;
+        LastGrantedGem = Mathf.Max(ZeroGem, finalGem);
 
         if (LastGrantedGem > ZeroGem)
         {
