@@ -52,6 +52,7 @@ public class PlayerSaveDataController : MonoBehaviour
     public event Action<int> OnGemChanged;
     public event Action<bool> OnDoubleGemChanged;
     public event Action<string, int> OnTowerLevelChanged;
+    public event Action OnDataCleared;
 
     private const string SaveFileName = "player_save.json";
     private const int MinValue = 0;
@@ -62,6 +63,7 @@ public class PlayerSaveDataController : MonoBehaviour
     private readonly Dictionary<string, int> towerLevelLookup = new();
     private PlayerSaveData saveData = new();
     private string saveFilePath;
+    private bool skipAutoSaveOnQuit;
     #endregion
 
     #region Unity Lifecycle Methods
@@ -83,7 +85,7 @@ public class PlayerSaveDataController : MonoBehaviour
 
     private void OnApplicationPause(bool pauseStatus)
     {
-        if (pauseStatus)
+        if (pauseStatus && !skipAutoSaveOnQuit)
         {
             SaveData();
         }
@@ -91,7 +93,10 @@ public class PlayerSaveDataController : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        SaveData();
+        if (!skipAutoSaveOnQuit)
+        {
+            SaveData();
+        }
     }
 
     private void OnDestroy()
@@ -209,22 +214,24 @@ public class PlayerSaveDataController : MonoBehaviour
 
     public void SaveData()
     {
-        if (string.IsNullOrEmpty(saveFilePath))
-        {
-            saveFilePath = Path.Combine(Application.persistentDataPath, SaveFileName);
-        }
-
+        EnsureSaveFilePath();
         EnsureDataLoaded();
-        string json = JsonUtility.ToJson(saveData, true);
-        File.WriteAllText(saveFilePath, json);
+
+        try
+        {
+            string json = JsonUtility.ToJson(saveData, true);
+            File.WriteAllText(saveFilePath, json);
+            skipAutoSaveOnQuit = false;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Failed to save player data: {ex.Message}");
+        }
     }
 
     public void LoadData()
     {
-        if (string.IsNullOrEmpty(saveFilePath))
-        {
-            saveFilePath = Path.Combine(Application.persistentDataPath, SaveFileName);
-        }
+        EnsureSaveFilePath();
 
         if (File.Exists(saveFilePath))
         {
@@ -254,17 +261,57 @@ public class PlayerSaveDataController : MonoBehaviour
         RebuildLookup();
     }
 
+    /// <summary>
+    /// Deletes the player save JSON file from local storage, resets in-memory data to defaults,
+    /// and notifies listeners via events without affecting unrelated device settings.
+    /// </summary>
     public void ResetData()
     {
+        List<string> clearedTowerIds = new(towerLevelLookup.Keys);
+
         saveData = new PlayerSaveData();
         towerLevelLookup.Clear();
-        SaveData();
+
+        DeleteSaveFileSafely();
+        skipAutoSaveOnQuit = !File.Exists(saveFilePath);
+
         OnGemChanged?.Invoke(saveData.Gem);
-        OnDoubleGemChanged?.Invoke(false);
+        OnDoubleGemChanged?.Invoke(saveData.HasDoubleGem);
+
+        for (int i = 0; i < clearedTowerIds.Count; i++)
+        {
+            OnTowerLevelChanged?.Invoke(clearedTowerIds[i], MinValue);
+        }
+
+        OnDataCleared?.Invoke();
     }
     #endregion
 
     #region Private Methods
+    private void EnsureSaveFilePath()
+    {
+        if (string.IsNullOrEmpty(saveFilePath))
+        {
+            saveFilePath = Path.Combine(Application.persistentDataPath, SaveFileName);
+        }
+    }
+
+    private void DeleteSaveFileSafely()
+    {
+        EnsureSaveFilePath();
+
+        if (!File.Exists(saveFilePath)) return;
+
+        try
+        {
+            File.Delete(saveFilePath);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"Failed to delete save data file: {ex.Message}");
+        }
+    }
+
     private void EnsureDataLoaded()
     {
         if (saveData == null)

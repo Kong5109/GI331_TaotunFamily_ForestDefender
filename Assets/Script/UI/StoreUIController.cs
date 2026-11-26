@@ -72,7 +72,9 @@ public class StoreUIController : MonoBehaviour
             }
         }
 
-        PlayerSaveDataController.Instance.OnGemChanged += HandleGemChanged;
+        PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
+        saveController.OnGemChanged += HandleGemChanged;
+        saveController.OnDataCleared += HandleDataCleared;
         _isSubscribed = true;
     }
 
@@ -91,7 +93,9 @@ public class StoreUIController : MonoBehaviour
 
         if (PlayerSaveDataController.HasInstance)
         {
-            PlayerSaveDataController.Instance.OnGemChanged -= HandleGemChanged;
+            PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
+            saveController.OnGemChanged -= HandleGemChanged;
+            saveController.OnDataCleared -= HandleDataCleared;
         }
 
         _isSubscribed = false;
@@ -107,6 +111,11 @@ public class StoreUIController : MonoBehaviour
     private void HandleGemChanged(int currentGem)
     {
         UpdateGemText(currentGem);
+    }
+
+    private void HandleDataCleared()
+    {
+        RefreshGemDisplay();
     }
 
     private void HandleSlotBuyRequested(StoreItemSlotUI slot)

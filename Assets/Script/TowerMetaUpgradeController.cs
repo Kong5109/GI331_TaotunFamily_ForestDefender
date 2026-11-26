@@ -121,6 +121,7 @@ public class TowerMetaUpgradeController : MonoBehaviour
         PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
         saveController.OnGemChanged += HandleGemChanged;
         saveController.OnTowerLevelChanged += HandleTowerLevelChanged;
+        saveController.OnDataCleared += HandleDataCleared;
         _isSubscribed = true;
     }
 
@@ -135,6 +136,7 @@ public class TowerMetaUpgradeController : MonoBehaviour
             PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
             saveController.OnGemChanged -= HandleGemChanged;
             saveController.OnTowerLevelChanged -= HandleTowerLevelChanged;
+            saveController.OnDataCleared -= HandleDataCleared;
         }
 
         _isSubscribed = false;
@@ -199,6 +201,13 @@ public class TowerMetaUpgradeController : MonoBehaviour
     }
 
     private void HandleTowerLevelChanged(string _, int __)
+    {
+        if (_suppressEventRefresh) return;
+
+        RefreshAllUI();
+    }
+
+    private void HandleDataCleared()
     {
         if (_suppressEventRefresh) return;
 

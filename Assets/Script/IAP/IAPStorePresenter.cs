@@ -18,6 +18,7 @@ public class IAPStorePresenter : MonoBehaviour
     private const string DefaultOwnedLabel = "OWNED";
     private const string DefaultPendingLabel = "PENDING";
 
+    private readonly Dictionary<StoreItemSlotUI, string> _defaultBuyLabels = new();
     private bool _isSubscribed;
     #endregion
 
@@ -28,6 +29,8 @@ public class IAPStorePresenter : MonoBehaviour
         {
             StoreControllerUI = GetComponent<StoreUIController>();
         }
+
+        CacheDefaultBuyLabels();
     }
 
     private void OnEnable()
@@ -79,6 +82,10 @@ public class IAPStorePresenter : MonoBehaviour
         iapManager.OnPurchaseError += HandlePurchaseError;
         iapManager.OnPurchaseDeferredEvent += HandlePurchaseDeferred;
 
+        PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
+        saveController.OnDoubleGemChanged += HandleDoubleGemChanged;
+        saveController.OnDataCleared += HandleDataCleared;
+
         _isSubscribed = true;
     }
 
@@ -100,6 +107,13 @@ public class IAPStorePresenter : MonoBehaviour
             iapManager.OnPurchaseDeferredEvent -= HandlePurchaseDeferred;
         }
 
+        if (PlayerSaveDataController.HasInstance)
+        {
+            PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
+            saveController.OnDoubleGemChanged -= HandleDoubleGemChanged;
+            saveController.OnDataCleared -= HandleDataCleared;
+        }
+
         _isSubscribed = false;
     }
 
@@ -107,6 +121,7 @@ public class IAPStorePresenter : MonoBehaviour
     {
         Product product = iapManager.GetProduct(slot.ProductId);
         bool isOwned = iapManager.IsProductOwned(slot.ProductId);
+        string defaultBuyLabel = GetDefaultBuyLabel(slot);
 
         if (product != null)
         {
@@ -118,12 +133,11 @@ public class IAPStorePresenter : MonoBehaviour
                 ? product.metadata.localizedDescription
                 : (slot.DescriptionText != null ? slot.DescriptionText.text : string.Empty);
 
-            string fallbackBuyLabel = slot.BuyButtonText != null ? slot.BuyButtonText.text : string.Empty;
             string buyLabel = isOwned
                 ? OwnedLabel
                 : (!string.IsNullOrEmpty(product.metadata.localizedPriceString)
                     ? product.metadata.localizedPriceString
-                    : fallbackBuyLabel);
+                    : defaultBuyLabel);
             Sprite icon = slot.ItemImage != null ? slot.ItemImage.sprite : null;
 
             slot.SetContent(title, icon, description, buyLabel);
@@ -131,12 +145,45 @@ public class IAPStorePresenter : MonoBehaviour
             return;
         }
 
-        if (isOwned && slot.BuyButtonText != null)
+        if (slot.BuyButtonText != null)
         {
-            slot.BuyButtonText.text = OwnedLabel;
+            slot.BuyButtonText.text = isOwned ? OwnedLabel : defaultBuyLabel;
         }
 
         slot.SetInteractable(false);
+    }
+
+    private void CacheDefaultBuyLabels()
+    {
+        if (StoreControllerUI == null) return;
+
+        IReadOnlyList<StoreItemSlotUI> slots = StoreControllerUI.ItemSlots;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            StoreItemSlotUI slot = slots[i];
+            if (slot == null || _defaultBuyLabels.ContainsKey(slot)) continue;
+
+            _defaultBuyLabels[slot] = slot.BuyButtonText != null ? slot.BuyButtonText.text : string.Empty;
+        }
+    }
+
+    private string GetDefaultBuyLabel(StoreItemSlotUI slot)
+    {
+        if (slot == null) return string.Empty;
+
+        if (_defaultBuyLabels.TryGetValue(slot, out string cachedLabel))
+        {
+            return cachedLabel;
+        }
+
+        string currentLabel = slot.BuyButtonText != null ? slot.BuyButtonText.text : string.Empty;
+        if (currentLabel != OwnedLabel && currentLabel != PendingLabel)
+        {
+            _defaultBuyLabels[slot] = currentLabel;
+            return currentLabel;
+        }
+
+        return string.Empty;
     }
 
     private void HandleItemBuyRequested(StoreItemSlotUI slot)
@@ -157,6 +204,16 @@ public class IAPStorePresenter : MonoBehaviour
     }
 
     private void HandlePurchaseError(string _, string __)
+    {
+        RefreshAllSlots();
+    }
+
+    private void HandleDoubleGemChanged(bool _)
+    {
+        RefreshAllSlots();
+    }
+
+    private void HandleDataCleared()
     {
         RefreshAllSlots();
     }

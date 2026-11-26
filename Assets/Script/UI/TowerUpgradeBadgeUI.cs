@@ -16,6 +16,7 @@ public class TowerUpgradeBadgeUI : MonoBehaviour
         PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
         saveController.OnGemChanged += HandleGemChanged;
         saveController.OnTowerLevelChanged += HandleTowerLevelChanged;
+        saveController.OnDataCleared += HandleDataCleared;
         RefreshBadge();
     }
 
@@ -26,6 +27,7 @@ public class TowerUpgradeBadgeUI : MonoBehaviour
         PlayerSaveDataController saveController = PlayerSaveDataController.Instance;
         saveController.OnGemChanged -= HandleGemChanged;
         saveController.OnTowerLevelChanged -= HandleTowerLevelChanged;
+        saveController.OnDataCleared -= HandleDataCleared;
     }
     #endregion
 
@@ -46,6 +48,11 @@ public class TowerUpgradeBadgeUI : MonoBehaviour
     }
 
     private void HandleTowerLevelChanged(string _, int __)
+    {
+        RefreshBadge();
+    }
+
+    private void HandleDataCleared()
     {
         RefreshBadge();
     }
