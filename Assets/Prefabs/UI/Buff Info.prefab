@@ -207,6 +207,26 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6730930774046908151, guid: b69e5a95950871f4fb4db3dd11d94948, type: 3}
+      propertyPath: m_fontSize
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730930774046908151, guid: b69e5a95950871f4fb4db3dd11d94948, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730930774046908151, guid: b69e5a95950871f4fb4db3dd11d94948, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730930774046908151, guid: b69e5a95950871f4fb4db3dd11d94948, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 6730930774046908151, guid: b69e5a95950871f4fb4db3dd11d94948, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 14
+      objectReference: {fileID: 0}
     - target: {fileID: 7604343030641347360, guid: b69e5a95950871f4fb4db3dd11d94948, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
