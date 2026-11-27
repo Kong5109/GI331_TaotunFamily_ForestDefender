@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e856b5ea95a374c9c02cbee6194ac7, type: 3}
   m_Name: Tesla TowerSO
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
-  <Icon>k__BackingField: {fileID: 21300000, guid: 01ca090f7a07a694cab278ed630056b1, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 08e4b5c2c94d4aa498b7f9f35a4ffdc9, type: 3}
   <TowerName>k__BackingField: Tesla Tower
   <Cost>k__BackingField: 10
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 894c4439670e71f4ab666d17c4df4806, type: 3}

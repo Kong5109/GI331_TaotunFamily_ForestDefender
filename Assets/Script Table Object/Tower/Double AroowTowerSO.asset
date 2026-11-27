@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e856b5ea95a374c9c02cbee6194ac7, type: 3}
   m_Name: Double AroowTowerSO
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
-  <Icon>k__BackingField: {fileID: 21300000, guid: 9c7e64c52790725469148d58ec7c6f29, type: 3}
+  <Icon>k__BackingField: {fileID: 21300000, guid: 4c6530ca733277648b33d0c51cec6f00, type: 3}
   <TowerName>k__BackingField: Double Arrow Tower
   <Cost>k__BackingField: 10
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: e42dae739aaeabc4f86109f1bd85459f, type: 3}
