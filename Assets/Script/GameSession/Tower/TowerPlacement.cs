@@ -30,6 +30,7 @@ public class TowerPlacement : MonoBehaviour
     private const float DefaultInitialLevel = 1f;
     private const int InvalidIndex = -1;
     private const int FirstIndex = 0;
+    private const int ZeroCost = 0;
     private const int GhostSortingOrder = 50;
 
     private Camera mainCamera;
@@ -38,6 +39,7 @@ public class TowerPlacement : MonoBehaviour
     private Vector3 currentSnappedPosition;
     private Vector2 lastScreenPosition;
     private bool isCurrentPlacementValid;
+    private readonly HashSet<Vector2Int> occupiedCells = new();
     #endregion
 
     #region Unity Lifecycle Methods
@@ -176,8 +178,9 @@ public class TowerPlacement : MonoBehaviour
         if (isCurrentPlacementValid && SelectTowerIndex >= FirstIndex && SelectTowerIndex < randomTowers.Count)
         {
             TowerSO towerData = randomTowers[SelectTowerIndex];
-            if (towerData != null && towerData.TowerPrefab != null)
+            if (towerData != null && towerData.TowerPrefab != null && TryPayTowerCost(towerData.Cost))
             {
+                occupiedCells.Add(WorldToGridCell(currentSnappedPosition));
                 GameObject spawnedTower = Instantiate(towerData.TowerPrefab, currentSnappedPosition, Quaternion.identity);
 
                 if (spawnedTower.TryGetComponent<TowerSystem>(out var towerSystem))
@@ -202,6 +205,11 @@ public class TowerPlacement : MonoBehaviour
         {
             ghostPreviewObject.SetActive(false);
         }
+    }
+
+    public void ReleaseCell(Vector3 worldPosition)
+    {
+        occupiedCells.Remove(WorldToGridCell(worldPosition));
     }
     #endregion
 
@@ -262,8 +270,39 @@ public class TowerPlacement : MonoBehaviour
 
     private bool CheckPlacementValidity(Vector3 position)
     {
+        if (!HasEnoughGoldForSelectedTower()) return false;
+        if (occupiedCells.Contains(WorldToGridCell(position))) return false;
+
         Collider2D hit = Physics2D.OverlapBox(position, OverlapBoxSize, ZeroAngle, UnplaceableLayer);
         return hit == null;
+    }
+
+    private Vector2Int WorldToGridCell(Vector3 worldPosition)
+    {
+        float cellX = GridCellSize.x > ZeroValue ? GridCellSize.x : Vector2.one.x;
+        float cellY = GridCellSize.y > ZeroValue ? GridCellSize.y : Vector2.one.y;
+
+        int gridX = Mathf.RoundToInt((worldPosition.x - GridOffset.x) / cellX);
+        int gridY = Mathf.RoundToInt((worldPosition.y - GridOffset.y) / cellY);
+        return new Vector2Int(gridX, gridY);
+    }
+
+    private bool HasEnoughGoldForSelectedTower()
+    {
+        if (SelectTowerIndex < FirstIndex || SelectTowerIndex >= randomTowers.Count) return false;
+
+        TowerSO towerData = randomTowers[SelectTowerIndex];
+        if (towerData == null) return false;
+        if (towerData.Cost <= ZeroCost) return true;
+
+        return GameSession.Instance != null && GameSession.Instance.CurrentGold >= towerData.Cost;
+    }
+
+    private bool TryPayTowerCost(int cost)
+    {
+        if (cost <= ZeroCost) return true;
+
+        return GameSession.Instance != null && GameSession.Instance.TrySpendGold(cost);
     }
     #endregion
 }

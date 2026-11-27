@@ -8,11 +8,14 @@ public class EnemyHealthBarUI : MonoBehaviour
     [field: Header("References")]
     [field: SerializeField] public Enemy TargetEnemy { get; private set; }
     [field: SerializeField] public Image FillImage { get; private set; }
+    [field: SerializeField] public Image ArmorFillImage { get; private set; }
     [field: SerializeField] public TMP_Text HealthText { get; private set; }
+    [field: SerializeField] public TMP_Text ArmorText { get; private set; }
 
     private const float ZeroValue = 0f;
     private const float FullFillAmount = 1f;
     private const string HealthFormat = "{0}";
+    private const string ArmorFormat = "{0}";
     #endregion
 
     #region Unity Lifecycle Methods
@@ -29,10 +32,12 @@ public class EnemyHealthBarUI : MonoBehaviour
         if (TargetEnemy == null) return;
 
         TargetEnemy.OnHealthChanged += HandleHealthChanged;
+        TargetEnemy.OnArmorChanged += HandleArmorChanged;
 
         if (TargetEnemy.MaxHP > ZeroValue)
         {
             HandleHealthChanged(TargetEnemy.CurrentHP, TargetEnemy.MaxHP);
+            HandleArmorChanged(TargetEnemy.CurrentArmor, TargetEnemy.MaxArmor);
         }
     }
 
@@ -41,6 +46,7 @@ public class EnemyHealthBarUI : MonoBehaviour
         if (TargetEnemy != null)
         {
             TargetEnemy.OnHealthChanged -= HandleHealthChanged;
+            TargetEnemy.OnArmorChanged -= HandleArmorChanged;
         }
     }
     #endregion
@@ -57,7 +63,38 @@ public class EnemyHealthBarUI : MonoBehaviour
 
         if (HealthText != null)
         {
-            HealthText.SetText(HealthFormat, Mathf.CeilToInt(currentHp), Mathf.CeilToInt(maxHp));
+            HealthText.SetText(HealthFormat, Mathf.CeilToInt(currentHp));
+        }
+    }
+
+    public void UpdateArmorBar(float currentArmor, float maxArmor)
+    {
+        bool hasArmor = maxArmor > ZeroValue && currentArmor > ZeroValue;
+
+        if (ArmorFillImage != null)
+        {
+            if (ArmorFillImage.gameObject.activeSelf != hasArmor)
+            {
+                ArmorFillImage.gameObject.SetActive(hasArmor);
+            }
+
+            if (hasArmor)
+            {
+                ArmorFillImage.fillAmount = Mathf.Clamp01(currentArmor / maxArmor);
+            }
+        }
+
+        if (ArmorText != null)
+        {
+            if (ArmorText.gameObject.activeSelf != hasArmor)
+            {
+                ArmorText.gameObject.SetActive(hasArmor);
+            }
+
+            if (hasArmor)
+            {
+                ArmorText.SetText(ArmorFormat, Mathf.CeilToInt(currentArmor));
+            }
         }
     }
     #endregion
@@ -66,6 +103,11 @@ public class EnemyHealthBarUI : MonoBehaviour
     private void HandleHealthChanged(float currentHp, float maxHp)
     {
         UpdateHealthBar(currentHp, maxHp);
+    }
+
+    private void HandleArmorChanged(float currentArmor, float maxArmor)
+    {
+        UpdateArmorBar(currentArmor, maxArmor);
     }
     #endregion
 }

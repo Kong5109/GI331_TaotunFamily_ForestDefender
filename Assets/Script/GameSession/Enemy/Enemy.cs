@@ -13,11 +13,13 @@ public class Enemy : MonoBehaviour
 
     public float MaxHP { get; private set; }
     public float CurrentHP { get; private set; }
+    public float MaxArmor { get; private set; }
     public float CurrentArmor { get; private set; }
     public bool IsDead => CurrentHP <= ZeroValue;
 
     public event Action<Enemy> OnDied;
     public event Action<float, float> OnHealthChanged;
+    public event Action<float, float> OnArmorChanged;
 
     private const float ZeroValue = 0f;
     private const float WaypointArrivalThreshold = 0.05f;
@@ -54,7 +56,8 @@ public class Enemy : MonoBehaviour
 
         MaxHP = hp > ZeroValue ? hp : DefaultHP;
         CurrentHP = MaxHP;
-        CurrentArmor = armor >= ZeroValue ? armor : DefaultArmor;
+        MaxArmor = armor >= ZeroValue ? armor : DefaultArmor;
+        CurrentArmor = MaxArmor;
         Speed = speed > ZeroValue ? speed : Speed;
         Damage = damage > 0 ? damage : Damage;
 
@@ -66,6 +69,7 @@ public class Enemy : MonoBehaviour
         isInitialized = true;
         gameObject.SetActive(true);
         OnHealthChanged?.Invoke(CurrentHP, MaxHP);
+        OnArmorChanged?.Invoke(CurrentArmor, MaxArmor);
     }
 
     public void Run()
@@ -87,12 +91,14 @@ public class Enemy : MonoBehaviour
             if (effectiveDamage <= CurrentArmor)
             {
                 CurrentArmor -= effectiveDamage;
+                OnArmorChanged?.Invoke(CurrentArmor, MaxArmor);
             }
             else
             {
                 float excessDamage = effectiveDamage - CurrentArmor;
                 CurrentArmor = ZeroValue;
                 CurrentHP = Mathf.Max(ZeroValue, CurrentHP - excessDamage);
+                OnArmorChanged?.Invoke(CurrentArmor, MaxArmor);
                 OnHealthChanged?.Invoke(CurrentHP, MaxHP);
             }
         }

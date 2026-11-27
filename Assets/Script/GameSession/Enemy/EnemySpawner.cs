@@ -24,6 +24,7 @@ public class EnemySpawner : MonoBehaviour
     public event Action OnGameVictory;
 
     private const float ZeroValue = 0f;
+    private const float UseDefaultStat = -1f;
     private const float HalfMultiplier = 0.5f;
     private const float ZeroAngle = 0f;
     private const float ArrowHeadAngle = 25f;
@@ -34,11 +35,14 @@ public class EnemySpawner : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private List<GameObject> enemyPrefabs = new();
     [SerializeField] private List<Transform> waypoints = new();
     [SerializeField] private CoreTower coreTower;
 
     private readonly List<Enemy> activeEnemies = new();
-    private readonly Queue<Enemy> enemyPool = new();
+    private readonly Dictionary<int, Queue<Enemy>> enemyPools = new();
+    private readonly Dictionary<Enemy, int> enemyPrefabIndexMap = new();
+    private readonly List<GameObject> validSpawnPrefabs = new();
     private Coroutine spawnLoopCoroutine;
     #endregion
 
@@ -100,17 +104,44 @@ public class EnemySpawner : MonoBehaviour
     #region Private Methods
     private void InitializeEnemyPool()
     {
-        if (enemyPrefab == null) return;
+        validSpawnPrefabs.Clear();
+        enemyPools.Clear();
+        enemyPrefabIndexMap.Clear();
+
+        if (enemyPrefabs != null)
+        {
+            for (int i = 0; i < enemyPrefabs.Count; i++)
+            {
+                if (enemyPrefabs[i] != null)
+                {
+                    validSpawnPrefabs.Add(enemyPrefabs[i]);
+                }
+            }
+        }
+
+        if (validSpawnPrefabs.Count == 0 && enemyPrefab != null)
+        {
+            validSpawnPrefabs.Add(enemyPrefab);
+        }
+
+        if (validSpawnPrefabs.Count == 0) return;
+
+        for (int prefabIndex = 0; prefabIndex < validSpawnPrefabs.Count; prefabIndex++)
+        {
+            enemyPools[prefabIndex] = new Queue<Enemy>();
+        }
 
         for (int i = 0; i < InitialPoolSize; i++)
         {
-            CreateNewEnemyForPool();
+            int prefabIndex = i % validSpawnPrefabs.Count;
+            CreateNewEnemyForPool(prefabIndex);
         }
     }
 
-    private Enemy CreateNewEnemyForPool()
+    private Enemy CreateNewEnemyForPool(int prefabIndex)
     {
-        GameObject enemyObj = Instantiate(enemyPrefab, transform);
+        GameObject prefab = validSpawnPrefabs[prefabIndex];
+        GameObject enemyObj = Instantiate(prefab, transform);
         enemyObj.SetActive(false);
 
         if (!enemyObj.TryGetComponent<Enemy>(out var enemy))
@@ -118,18 +149,20 @@ public class EnemySpawner : MonoBehaviour
             enemy = enemyObj.AddComponent<Enemy>();
         }
 
-        enemyPool.Enqueue(enemy);
+        enemyPrefabIndexMap[enemy] = prefabIndex;
+        enemyPools[prefabIndex].Enqueue(enemy);
         return enemy;
     }
 
-    private Enemy GetEnemyFromPool()
+    private Enemy GetEnemyFromPool(int prefabIndex)
     {
-        if (enemyPool.Count == 0)
+        Queue<Enemy> pool = enemyPools[prefabIndex];
+        if (pool.Count == 0)
         {
-            CreateNewEnemyForPool();
+            CreateNewEnemyForPool(prefabIndex);
         }
 
-        return enemyPool.Dequeue();
+        return pool.Dequeue();
     }
 
     private void ReturnEnemyToPool(Enemy enemy)
@@ -137,7 +170,10 @@ public class EnemySpawner : MonoBehaviour
         if (enemy == null) return;
 
         enemy.gameObject.SetActive(false);
-        enemyPool.Enqueue(enemy);
+        if (enemyPrefabIndexMap.TryGetValue(enemy, out int prefabIndex) && enemyPools.TryGetValue(prefabIndex, out var pool))
+        {
+            pool.Enqueue(enemy);
+        }
     }
 
     private IEnumerator SpawnGameRoutine()
@@ -179,14 +215,14 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnSingleEnemy()
     {
-        if (enemyPrefab == null || waypoints == null || waypoints.Count < MinWaypointCount) return;
+        if (validSpawnPrefabs.Count == 0 || waypoints == null || waypoints.Count < MinWaypointCount) return;
 
-        Enemy enemy = GetEnemyFromPool();
+        int prefabIndex = UnityEngine.Random.Range(FirstIndex, validSpawnPrefabs.Count);
+        Enemy enemy = GetEnemyFromPool(prefabIndex);
         activeEnemies.Add(enemy);
         enemy.OnDied += HandleEnemyDied;
 
-#warning [PENDING: WaveSystem / EnemyData] Replace ZeroValue placeholders with wave-scaled HP, Armor, Speed, and Damage.
-        enemy.Initialize(waypoints, ZeroValue, ZeroValue, ZeroValue, 0);
+        enemy.Initialize(waypoints, ZeroValue, UseDefaultStat, ZeroValue, 0);
     }
 
     private void HandleEnemyDied(Enemy enemy)
