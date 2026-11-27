@@ -11,11 +11,13 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public float Speed { get; private set; } = 2.5f;
     [field: SerializeField] public int Damage { get; private set; } = 1;
 
+    public float MaxHP { get; private set; }
     public float CurrentHP { get; private set; }
     public float CurrentArmor { get; private set; }
     public bool IsDead => CurrentHP <= ZeroValue;
 
     public event Action<Enemy> OnDied;
+    public event Action<float, float> OnHealthChanged;
 
     private const float ZeroValue = 0f;
     private const float WaypointArrivalThreshold = 0.05f;
@@ -50,7 +52,8 @@ public class Enemy : MonoBehaviour
         waypoints = pathWaypoints;
         currentWaypointIndex = 0;
 
-        CurrentHP = hp > ZeroValue ? hp : DefaultHP;
+        MaxHP = hp > ZeroValue ? hp : DefaultHP;
+        CurrentHP = MaxHP;
         CurrentArmor = armor >= ZeroValue ? armor : DefaultArmor;
         Speed = speed > ZeroValue ? speed : Speed;
         Damage = damage > 0 ? damage : Damage;
@@ -62,6 +65,7 @@ public class Enemy : MonoBehaviour
 
         isInitialized = true;
         gameObject.SetActive(true);
+        OnHealthChanged?.Invoke(CurrentHP, MaxHP);
     }
 
     public void Run()
@@ -89,12 +93,14 @@ public class Enemy : MonoBehaviour
                 float excessDamage = effectiveDamage - CurrentArmor;
                 CurrentArmor = ZeroValue;
                 CurrentHP = Mathf.Max(ZeroValue, CurrentHP - excessDamage);
+                OnHealthChanged?.Invoke(CurrentHP, MaxHP);
             }
         }
         else
         {
             float effectiveDamage = isCrit ? rawDamage * critMultiplier : rawDamage;
             CurrentHP = Mathf.Max(ZeroValue, CurrentHP - effectiveDamage);
+            OnHealthChanged?.Invoke(CurrentHP, MaxHP);
         }
 
         if (IsDead)
