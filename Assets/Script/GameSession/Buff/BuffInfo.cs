@@ -10,6 +10,7 @@ public class BuffInfo : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private Image iconImage;
+    [SerializeField] private TextMeshProUGUI buffNameText;
     [SerializeField] private GameObject infoHolder;
     [SerializeField] private TextMeshProUGUI infoTextTemplate;
 
@@ -57,6 +58,11 @@ public class BuffInfo : MonoBehaviour
         {
             iconImage.sprite = CurrentBuff.Icon;
             iconImage.enabled = CurrentBuff.Icon != null;
+        }
+
+        if (buffNameText != null)
+        {
+            buffNameText.text = CurrentBuff.Name;
         }
 
         ClearInfoLines();

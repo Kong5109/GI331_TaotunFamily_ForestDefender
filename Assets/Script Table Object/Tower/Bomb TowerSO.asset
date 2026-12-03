@@ -16,8 +16,8 @@ MonoBehaviour:
   <TowerName>k__BackingField: Bomb Tower
   <Cost>k__BackingField: 260
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: b04a7545614c9ae4b97b056e7e0fbdfc, type: 3}
-  <BaseDamage>k__BackingField: 25
-  <Range>k__BackingField: 6
-  <Rate>k__BackingField: 1.25
-  <CriRate>k__BackingField: 15
-  <CriDmg>k__BackingField: 1.6
+  <BaseDamage>k__BackingField: 36
+  <Range>k__BackingField: 5.5
+  <Rate>k__BackingField: 0.85
+  <CriRate>k__BackingField: 10
+  <CriDmg>k__BackingField: 1.5

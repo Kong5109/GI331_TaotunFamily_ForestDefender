@@ -172,4 +172,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EffectProjectile
   <Speed>k__BackingField: 10
   <MaxLifetime>k__BackingField: 4
+  <EffectType>k__BackingField: 0
   <EffectDuration>k__BackingField: 3
+  <BurnDamagePerTick>k__BackingField: 5
+  <BurnTickInterval>k__BackingField: 0.5
+  <SlowPercent>k__BackingField: 0.4

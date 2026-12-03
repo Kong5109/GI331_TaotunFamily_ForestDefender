@@ -16,8 +16,8 @@ MonoBehaviour:
   <TowerName>k__BackingField: Laser Tower
   <Cost>k__BackingField: 380
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 8a2180bfcb5b7534fb9cdbf3b18580ce, type: 3}
-  <BaseDamage>k__BackingField: 25
-  <Range>k__BackingField: 6
-  <Rate>k__BackingField: 1.25
-  <CriRate>k__BackingField: 15
-  <CriDmg>k__BackingField: 1.6
+  <BaseDamage>k__BackingField: 52
+  <Range>k__BackingField: 7.5
+  <Rate>k__BackingField: 1.35
+  <CriRate>k__BackingField: 25
+  <CriDmg>k__BackingField: 2

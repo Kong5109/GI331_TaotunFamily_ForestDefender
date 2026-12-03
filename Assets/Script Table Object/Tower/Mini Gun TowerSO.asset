@@ -16,8 +16,8 @@ MonoBehaviour:
   <TowerName>k__BackingField: Mini Gun Tower
   <Cost>k__BackingField: 280
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 8d3eefa5e0035db459f7edbb8b7c4e6a, type: 3}
-  <BaseDamage>k__BackingField: 6
-  <Range>k__BackingField: 6
+  <BaseDamage>k__BackingField: 9
+  <Range>k__BackingField: 5.5
   <Rate>k__BackingField: 5.5
   <CriRate>k__BackingField: 15
   <CriDmg>k__BackingField: 1.6

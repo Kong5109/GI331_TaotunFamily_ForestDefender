@@ -25,8 +25,17 @@ public class BuffShopUI : MonoBehaviour
 
     [Header("Shop Settings")]
     [SerializeField] private float sellRefundRatio = 0.5f;
+    [SerializeField] private Color affordableTextColor = Color.white;
+    [SerializeField] private Color unaffordableTextColor = new Color(1f, 0.32f, 0.32f, 1f);
+    [SerializeField] private Color sellRefundTextColor = new Color(1f, 0.85f, 0.25f, 1f);
+
+    private const string BuyCostFormat = "BUY ({0}G)";
+    private const string SellRefundFormat = "SELL (+{0}G)";
+    private const string InventoryFullLabel = "FULL";
 
     private readonly List<BuffSlot> spawnedShopSlots = new();
+    private TMPro.TextMeshProUGUI buyButtonText;
+    private TMPro.TextMeshProUGUI sellButtonText;
     private bool isSubscribed;
     #endregion
 
@@ -36,6 +45,16 @@ public class BuffShopUI : MonoBehaviour
         if (slotTemplate != null && slotTemplate.gameObject.scene.IsValid())
         {
             slotTemplate.gameObject.SetActive(false);
+        }
+
+        if (buyButton != null)
+        {
+            buyButtonText = buyButton.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+        }
+
+        if (sellButton != null)
+        {
+            sellButtonText = sellButton.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
         }
 
         SetupShopSlots();
@@ -232,6 +251,7 @@ public class BuffShopUI : MonoBehaviour
             buffInfo.ShowInfo(SelectedInventorySlot.BuffData);
         }
 
+        UpdateSellButtonState();
         SetActionButtons(false, true);
     }
 
@@ -262,6 +282,23 @@ public class BuffShopUI : MonoBehaviour
         bool hasEmptySlot = FindFirstEmptyInventorySlot() != null;
         bool hasEnoughGold = GameSession.Instance != null && SelectedShopBuff != null && GameSession.Instance.CurrentGold >= SelectedShopBuff.Cost;
         buyButton.interactable = SelectedShopBuff != null && hasEmptySlot && hasEnoughGold;
+
+        if (buyButtonText != null && SelectedShopBuff != null)
+        {
+            buyButtonText.text = hasEmptySlot
+                ? string.Format(BuyCostFormat, SelectedShopBuff.Cost)
+                : InventoryFullLabel;
+            buyButtonText.color = (hasEnoughGold && hasEmptySlot) ? affordableTextColor : unaffordableTextColor;
+        }
+    }
+
+    private void UpdateSellButtonState()
+    {
+        if (sellButtonText == null || SelectedInventorySlot == null || SelectedInventorySlot.BuffData == null) return;
+
+        int refundAmount = Mathf.RoundToInt(SelectedInventorySlot.BuffData.Cost * sellRefundRatio);
+        sellButtonText.text = string.Format(SellRefundFormat, refundAmount);
+        sellButtonText.color = sellRefundTextColor;
     }
 
     private void SetActionButtons(bool showBuy, bool showSell)

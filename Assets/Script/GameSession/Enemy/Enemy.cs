@@ -28,11 +28,14 @@ public class Enemy : MonoBehaviour
     private const float ZeroValue = 0f;
     private const int ZeroInt = 0;
     private const int DefaultGoldReward = 5;
+    private const float DefaultSpeedMultiplier = 1f;
+    private const float MinSpeedMultiplier = 0.1f;
     private const float WaypointArrivalThreshold = 0.05f;
     private const float GlobalSpeedMultiplier = 1f / 3f;
 
     private List<Transform> waypoints;
     private int currentWaypointIndex;
+    private float statusSpeedMultiplier = DefaultSpeedMultiplier;
     private bool isInitialized;
     #endregion
 
@@ -67,6 +70,7 @@ public class Enemy : MonoBehaviour
         CurrentArmor = MaxArmor;
         Speed = speed > ZeroValue ? speed : Speed;
         Damage = damage > 0 ? damage : Damage;
+        statusSpeedMultiplier = DefaultSpeedMultiplier;
 
         if (waypoints != null && waypoints.Count > 0 && waypoints[0] != null)
         {
@@ -77,6 +81,11 @@ public class Enemy : MonoBehaviour
         gameObject.SetActive(true);
         OnHealthChanged?.Invoke(CurrentHP, MaxHP);
         OnArmorChanged?.Invoke(CurrentArmor, MaxArmor);
+    }
+
+    public void SetSpeedMultiplier(float multiplier)
+    {
+        statusSpeedMultiplier = Mathf.Clamp(multiplier, MinSpeedMultiplier, DefaultSpeedMultiplier);
     }
 
     public void Run()
@@ -164,7 +173,7 @@ public class Enemy : MonoBehaviour
         Vector3 currentPos = transform.position;
         Vector3 targetPos = targetWaypoint.position;
 
-        transform.position = Vector3.MoveTowards(currentPos, targetPos, Speed * GlobalSpeedMultiplier * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(currentPos, targetPos, Speed * GlobalSpeedMultiplier * statusSpeedMultiplier * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, targetPos) <= WaypointArrivalThreshold)
         {

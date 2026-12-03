@@ -69,6 +69,7 @@ public class TowerPlacement : MonoBehaviour
     private bool isCurrentPlacementValid;
     private bool isGoldSubscribed;
     private readonly HashSet<Vector2Int> occupiedCells = new();
+    private readonly Dictionary<Vector2Int, TowerSystem> placedTowersByCell = new();
     private readonly List<SlotViewCache> slotViewCaches = new();
     #endregion
 
@@ -234,7 +235,8 @@ public class TowerPlacement : MonoBehaviour
             TowerSO towerData = randomTowers[SelectTowerIndex];
             if (towerData != null && towerData.TowerPrefab != null && TryPayTowerCost(towerData.Cost))
             {
-                occupiedCells.Add(WorldToGridCell(currentSnappedPosition));
+                Vector2Int placedCell = WorldToGridCell(currentSnappedPosition);
+                occupiedCells.Add(placedCell);
                 GameObject spawnedTower = Instantiate(towerData.TowerPrefab, currentSnappedPosition, Quaternion.identity);
 
                 float initialLevel = DefaultInitialLevel;
@@ -244,6 +246,7 @@ public class TowerPlacement : MonoBehaviour
                         ? PlayerSaveDataController.Instance.GetTowerLevel(towerData)
                         : DefaultInitialLevel;
                     towerSystem.Initialize(towerData, initialLevel);
+                    placedTowersByCell[placedCell] = towerSystem;
                 }
 
                 OnTowerPlaced?.Invoke(towerData, Mathf.RoundToInt(initialLevel));
@@ -251,6 +254,12 @@ public class TowerPlacement : MonoBehaviour
         }
 
         CancelPlacement();
+    }
+
+    public bool TryGetTowerAtWorldPosition(Vector3 worldPos, out TowerSystem tower)
+    {
+        Vector2Int cell = WorldToGridCell(worldPos);
+        return placedTowersByCell.TryGetValue(cell, out tower) && tower != null;
     }
 
     public void CancelPlacement()
