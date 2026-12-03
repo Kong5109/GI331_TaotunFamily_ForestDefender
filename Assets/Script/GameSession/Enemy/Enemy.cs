@@ -23,6 +23,7 @@ public class Enemy : MonoBehaviour
 
     private const float ZeroValue = 0f;
     private const float WaypointArrivalThreshold = 0.05f;
+    private const float GlobalSpeedMultiplier = 1f / 3f;
 
     private List<Transform> waypoints;
     private int currentWaypointIndex;
@@ -142,7 +143,7 @@ public class Enemy : MonoBehaviour
         Vector3 currentPos = transform.position;
         Vector3 targetPos = targetWaypoint.position;
 
-        transform.position = Vector3.MoveTowards(currentPos, targetPos, Speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(currentPos, targetPos, Speed * GlobalSpeedMultiplier * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, targetPos) <= WaypointArrivalThreshold)
         {

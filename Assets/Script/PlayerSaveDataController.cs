@@ -52,6 +52,7 @@ public class PlayerSaveDataController : MonoBehaviour
     public event Action<int> OnGemChanged;
     public event Action<bool> OnDoubleGemChanged;
     public event Action<string, int> OnTowerLevelChanged;
+    public event Action<string, int, int> OnTowerUpgraded;
     public event Action OnDataCleared;
 
     private const string SaveFileName = "player_save.json";
@@ -187,6 +188,7 @@ public class PlayerSaveDataController : MonoBehaviour
         SaveData();
         OnGemChanged?.Invoke(saveData.Gem);
         OnTowerLevelChanged?.Invoke(towerId, newLevel);
+        OnTowerUpgraded?.Invoke(towerId, newLevel, upgradeCost);
         return true;
     }
 

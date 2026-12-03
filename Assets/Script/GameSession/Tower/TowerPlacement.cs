@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +25,8 @@ public class TowerPlacement : MonoBehaviour
 
     public bool isDragTower { get; private set; }
     public int SelectTowerIndex { get; private set; } = InvalidIndex;
+
+    public event Action<TowerSO, int> OnTowerPlaced;
 
     private const float ZeroValue = 0f;
     private const float ZeroAngle = 0f;
@@ -75,7 +78,7 @@ public class TowerPlacement : MonoBehaviour
 
         for (int i = 0; i < targetCount; i++)
         {
-            int randomIndex = Random.Range(FirstIndex, availablePool.Count);
+            int randomIndex = UnityEngine.Random.Range(FirstIndex, availablePool.Count);
             randomTowers.Add(availablePool[randomIndex]);
             availablePool.RemoveAt(randomIndex);
         }
@@ -183,13 +186,16 @@ public class TowerPlacement : MonoBehaviour
                 occupiedCells.Add(WorldToGridCell(currentSnappedPosition));
                 GameObject spawnedTower = Instantiate(towerData.TowerPrefab, currentSnappedPosition, Quaternion.identity);
 
+                float initialLevel = DefaultInitialLevel;
                 if (spawnedTower.TryGetComponent<TowerSystem>(out var towerSystem))
                 {
-                    float initialLevel = PlayerSaveDataController.HasInstance
+                    initialLevel = PlayerSaveDataController.HasInstance
                         ? PlayerSaveDataController.Instance.GetTowerLevel(towerData)
                         : DefaultInitialLevel;
                     towerSystem.Initialize(towerData, initialLevel);
                 }
+
+                OnTowerPlaced?.Invoke(towerData, Mathf.RoundToInt(initialLevel));
             }
         }
 
