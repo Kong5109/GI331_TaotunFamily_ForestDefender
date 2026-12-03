@@ -119,6 +119,7 @@ GameObject:
   - component: {fileID: 5576883703977407858}
   - component: {fileID: 7936290589491123187}
   - component: {fileID: 5293207459591404314}
+  - component: {fileID: 7045127165117489502}
   m_Layer: 0
   m_Name: Enemy_Slime
   m_TagString: Untagged
@@ -218,10 +219,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892a0bcc85755b74ab8b231cde57e9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  <DefaultHP>k__BackingField: 80
+  <DefaultHP>k__BackingField: 45
   <DefaultArmor>k__BackingField: 0
-  <Speed>k__BackingField: 1.8
+  <Speed>k__BackingField: 1.35
   <Damage>k__BackingField: 8
+--- !u!114 &7045127165117489502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4161245762793948011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ec7811f3dabca4db8405c762df3e51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
+  <TargetEnemy>k__BackingField: {fileID: 5293207459591404314}
+  <HitSfxId>k__BackingField: 21
 --- !u!1 &4270219927194167734
 GameObject:
   m_ObjectHideFlags: 0

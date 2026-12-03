@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 6527320412830640241}
   - component: {fileID: 6076541142236576488}
   - component: {fileID: 2411295413962059416}
+  - component: {fileID: 4245808608099108837}
   m_Layer: 0
   m_Name: Enemy_Skeleton
   m_TagString: Untagged
@@ -190,6 +191,20 @@ MonoBehaviour:
   <DefaultArmor>k__BackingField: 20
   <Speed>k__BackingField: 2.5
   <Damage>k__BackingField: 10
+--- !u!114 &4245808608099108837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1047135366912796505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ec7811f3dabca4db8405c762df3e51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
+  <TargetEnemy>k__BackingField: {fileID: 2411295413962059416}
+  <HitSfxId>k__BackingField: 21
 --- !u!1 &1083298933004422456
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,7 +782,7 @@ MonoBehaviour:
   m_text: 20
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -7,14 +7,28 @@ public class EnemySpawner : MonoBehaviour
 {
     #region Variables & Properties
     [field: Header("Timing Settings")]
-    [field: SerializeField] public float WarmupDuration { get; private set; } = 10f;
-    [field: SerializeField] public float MaxSurvivalTime { get; private set; } = 60f;
-    [field: SerializeField] public float SpawnInterval { get; private set; } = 2f;
+    [field: SerializeField] public float WarmupDuration { get; private set; } = DefaultWarmupDuration;
+    [field: SerializeField] public float MaxSurvivalTime { get; private set; } = DefaultMaxSurvivalTime;
+    [field: SerializeField] public float SpawnInterval { get; private set; } = DefaultTrickleInterval;
+
+    [field: Header("Wave Cycle Settings (Hero & Castle Style)")]
+    [field: SerializeField] public bool RestrictToSingleEnemyType { get; private set; } = true;
+    [field: SerializeField] [field: Min(0)] public int PrimaryEnemyIndex { get; private set; } = FirstIndex;
+    [field: SerializeField] [field: Min(0f)] public float TrickleDuration { get; private set; } = DefaultTrickleDuration;
+    [field: SerializeField] [field: Min(0.1f)] public float TrickleSpawnInterval { get; private set; } = DefaultTrickleInterval;
+    [field: SerializeField] [field: Min(1)] public int TrickleBurstCount { get; private set; } = DefaultTrickleBurstCount;
+    [field: SerializeField] [field: Min(0f)] public float SurgeDuration { get; private set; } = DefaultSurgeDuration;
+    [field: SerializeField] [field: Min(0.1f)] public float SurgeSpawnInterval { get; private set; } = DefaultSurgeInterval;
+    [field: SerializeField] [field: Min(1)] public int SurgeBurstCount { get; private set; } = DefaultSurgeBurstCount;
+    [field: SerializeField] [field: Min(0f)] public float BurstSubDelay { get; private set; } = DefaultBurstSubDelay;
+    [field: SerializeField] [field: Min(0f)] public float BreatherDuration { get; private set; } = DefaultBreatherDuration;
+    [field: SerializeField] [field: Range(0.5f, 1f)] public float CycleIntervalScale { get; private set; } = DefaultCycleIntervalScale;
 
     [field: Header("Object Pooling")]
-    [field: SerializeField] public int InitialPoolSize { get; private set; } = 15;
+    [field: SerializeField] public int InitialPoolSize { get; private set; } = DefaultInitialPoolSize;
 
     public float SurvivalTime { get; private set; }
+    public int CurrentCycle { get; private set; }
     public IReadOnlyList<Enemy> EnemyRemaining => activeEnemies;
     public bool IsWarmupFinished { get; private set; }
     public bool IsSpawningCompleted { get; private set; }
@@ -23,6 +37,22 @@ public class EnemySpawner : MonoBehaviour
     public event Action<float, float> OnSurvivalTimeUpdated;
     public event Action OnGameVictory;
 
+    private const float DefaultWarmupDuration = 10f;
+    private const float DefaultMaxSurvivalTime = 60f;
+    private const float DefaultTrickleDuration = 12f;
+    private const float DefaultTrickleInterval = 2.5f;
+    private const int DefaultTrickleBurstCount = 1;
+    private const float DefaultSurgeDuration = 10f;
+    private const float DefaultSurgeInterval = 0.65f;
+    private const int DefaultSurgeBurstCount = 2;
+    private const float DefaultBurstSubDelay = 0.2f;
+    private const float DefaultBreatherDuration = 4f;
+    private const float DefaultCycleIntervalScale = 0.9f;
+    private const float InitialCycleScale = 1f;
+    private const int DefaultInitialPoolSize = 25;
+    private const float MinSpawnInterval = 0.35f;
+    private const int MinBurstCount = 1;
+    private const int CycleIncrement = 1;
     private const float ZeroValue = 0f;
     private const float UseDefaultStat = -1f;
     private const float HalfMultiplier = 0.5f;
@@ -183,23 +213,28 @@ public class EnemySpawner : MonoBehaviour
         yield return new WaitForSeconds(WarmupDuration);
         IsWarmupFinished = true;
 
-        // 2. ช่วงปล่อยศัตรูต่อเนื่องทุก ๆ SpawnInterval จนกว่าเวลาจะหมด
-        WaitForSeconds intervalWait = new WaitForSeconds(SpawnInterval);
+        // 2. ช่วงปล่อยศัตรูแบบแบ่งจังหวะวนเป็นรอบ (Trickle -> Surge -> Breather)
+        CurrentCycle = FirstIndex;
+        float currentScale = InitialCycleScale;
 
         while (SurvivalTime < MaxSurvivalTime)
         {
-            if (coreTower != null && coreTower.IsDestroyed)
-            {
-                spawnLoopCoroutine = null;
-                yield break;
-            }
+            CurrentCycle += CycleIncrement;
 
-            SpawnSingleEnemy();
+            float trickleInterval = Mathf.Max(MinSpawnInterval, TrickleSpawnInterval * currentScale);
+            yield return RunSpawnPhase(TrickleDuration, trickleInterval, TrickleBurstCount);
+            if (IsSpawnLoopTerminated()) yield break;
+            if (SurvivalTime >= MaxSurvivalTime) break;
 
-            yield return intervalWait;
+            float surgeInterval = Mathf.Max(MinSpawnInterval, SurgeSpawnInterval * currentScale);
+            yield return RunSpawnPhase(SurgeDuration, surgeInterval, SurgeBurstCount);
+            if (IsSpawnLoopTerminated()) yield break;
+            if (SurvivalTime >= MaxSurvivalTime) break;
 
-            SurvivalTime = Mathf.Min(MaxSurvivalTime, SurvivalTime + SpawnInterval);
-            OnSurvivalTimeUpdated?.Invoke(SurvivalTime, MaxSurvivalTime);
+            yield return RunBreatherPhase(BreatherDuration);
+            if (IsSpawnLoopTerminated()) yield break;
+
+            currentScale *= CycleIntervalScale;
         }
 
         IsSpawningCompleted = true;
@@ -213,11 +248,100 @@ public class EnemySpawner : MonoBehaviour
         HandleVictory();
     }
 
+    private IEnumerator RunSpawnPhase(float phaseDuration, float spawnInterval, int burstCount)
+    {
+        if (phaseDuration <= ZeroValue) yield break;
+
+        float phaseElapsed = ZeroValue;
+        float spawnTimer = ZeroValue;
+
+        while (phaseElapsed < phaseDuration && SurvivalTime < MaxSurvivalTime)
+        {
+            if (IsSpawnLoopTerminated()) yield break;
+
+            if (spawnTimer <= ZeroValue)
+            {
+                yield return SpawnBurstRoutine(burstCount);
+                if (IsSpawnLoopTerminated() || SurvivalTime >= MaxSurvivalTime) yield break;
+                spawnTimer = spawnInterval;
+            }
+
+            float delta = Time.deltaTime;
+            phaseElapsed += delta;
+            spawnTimer -= delta;
+            AdvanceSurvivalTime(delta);
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator RunBreatherPhase(float breatherDuration)
+    {
+        if (breatherDuration <= ZeroValue) yield break;
+
+        float elapsed = ZeroValue;
+        while (elapsed < breatherDuration && SurvivalTime < MaxSurvivalTime)
+        {
+            if (IsSpawnLoopTerminated()) yield break;
+
+            float delta = Time.deltaTime;
+            elapsed += delta;
+            AdvanceSurvivalTime(delta);
+
+            yield return null;
+        }
+    }
+
+    private IEnumerator SpawnBurstRoutine(int burstCount)
+    {
+        int safeCount = Mathf.Max(MinBurstCount, burstCount);
+        for (int i = 0; i < safeCount; i++)
+        {
+            if (IsSpawnLoopTerminated() || SurvivalTime >= MaxSurvivalTime) yield break;
+
+            SpawnSingleEnemy();
+
+            if (i < safeCount - CycleIncrement && BurstSubDelay > ZeroValue)
+            {
+                float subElapsed = ZeroValue;
+                while (subElapsed < BurstSubDelay && SurvivalTime < MaxSurvivalTime)
+                {
+                    if (IsSpawnLoopTerminated()) yield break;
+
+                    float delta = Time.deltaTime;
+                    subElapsed += delta;
+                    AdvanceSurvivalTime(delta);
+                    yield return null;
+                }
+            }
+        }
+    }
+
+    private void AdvanceSurvivalTime(float delta)
+    {
+        SurvivalTime = Mathf.Min(MaxSurvivalTime, SurvivalTime + delta);
+        OnSurvivalTimeUpdated?.Invoke(SurvivalTime, MaxSurvivalTime);
+    }
+
+    private bool IsSpawnLoopTerminated()
+    {
+        if (coreTower != null && coreTower.IsDestroyed)
+        {
+            spawnLoopCoroutine = null;
+            return true;
+        }
+
+        return false;
+    }
+
     private void SpawnSingleEnemy()
     {
         if (validSpawnPrefabs.Count == 0 || waypoints == null || waypoints.Count < MinWaypointCount) return;
 
-        int prefabIndex = UnityEngine.Random.Range(FirstIndex, validSpawnPrefabs.Count);
+        int prefabIndex = RestrictToSingleEnemyType
+            ? Mathf.Clamp(PrimaryEnemyIndex, FirstIndex, validSpawnPrefabs.Count - CycleIncrement)
+            : UnityEngine.Random.Range(FirstIndex, validSpawnPrefabs.Count);
+
         Enemy enemy = GetEnemyFromPool(prefabIndex);
         activeEnemies.Add(enemy);
         enemy.OnDied += HandleEnemyDied;

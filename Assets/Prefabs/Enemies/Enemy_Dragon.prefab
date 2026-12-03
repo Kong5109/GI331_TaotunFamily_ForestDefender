@@ -459,6 +459,7 @@ GameObject:
   - component: {fileID: 3266483062971189285}
   - component: {fileID: 4412546125761475193}
   - component: {fileID: 1684078406292932045}
+  - component: {fileID: 2881224014486980182}
   m_Layer: 0
   m_Name: Enemy_Dragon
   m_TagString: Untagged
@@ -562,6 +563,20 @@ MonoBehaviour:
   <DefaultArmor>k__BackingField: 50
   <Speed>k__BackingField: 2
   <Damage>k__BackingField: 30
+--- !u!114 &2881224014486980182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926551008305868531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ec7811f3dabca4db8405c762df3e51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
+  <TargetEnemy>k__BackingField: {fileID: 1684078406292932045}
+  <HitSfxId>k__BackingField: 21
 --- !u!1 &8644417942158982293
 GameObject:
   m_ObjectHideFlags: 0
@@ -630,7 +645,7 @@ MonoBehaviour:
   m_text: 50
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -658,6 +658,7 @@ GameObject:
   - component: {fileID: 5526260711365485651}
   - component: {fileID: 1908619819765840790}
   - component: {fileID: 7303502435852415361}
+  - component: {fileID: 6125304199887937888}
   m_Layer: 0
   m_Name: Enemy_Ghost
   m_TagString: Untagged
@@ -761,6 +762,20 @@ MonoBehaviour:
   <DefaultArmor>k__BackingField: 0
   <Speed>k__BackingField: 4.2
   <Damage>k__BackingField: 12
+--- !u!114 &6125304199887937888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8253821655672036901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ec7811f3dabca4db8405c762df3e51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
+  <TargetEnemy>k__BackingField: {fileID: 7303502435852415361}
+  <HitSfxId>k__BackingField: 21
 --- !u!1 &8474752274245005906
 GameObject:
   m_ObjectHideFlags: 0

@@ -70,7 +70,7 @@ public class TowerMetaUpgradeController : MonoBehaviour
             _spawnedSlots.Add(newSlot);
         }
 
-        if (isActiveAndEnabled)
+        if (_isSubscribed)
         {
             SubscribeSlotList();
         }
@@ -144,6 +144,8 @@ public class TowerMetaUpgradeController : MonoBehaviour
 
     private void SubscribeSlotList()
     {
+        UnsubscribeSlotList();
+
         for (int i = 0; i < _spawnedSlots.Count; i++)
         {
             if (_spawnedSlots[i] != null)

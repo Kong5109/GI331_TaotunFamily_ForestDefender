@@ -14,11 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerSO
   <Icon>k__BackingField: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   <TowerName>k__BackingField: Tower
-  <Cost>k__BackingField: 5
+  <Cost>k__BackingField: 150
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: 04ccf9b07e950344cb3d053c4f77d6e5, type: 3}
-  <BaseDamage>k__BackingField: 20
-  <Range>k__BackingField: 5
-  <Rate>k__BackingField: 1
-  <CriRate>k__BackingField: 10
-  <CriDmg>k__BackingField: 1.5
-  <DamagePerLevel>k__BackingField: 2
+  <BaseDamage>k__BackingField: 25
+  <Range>k__BackingField: 6
+  <Rate>k__BackingField: 1.25
+  <CriRate>k__BackingField: 15
+  <CriDmg>k__BackingField: 1.6

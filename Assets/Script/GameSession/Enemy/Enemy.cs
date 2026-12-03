@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public float DefaultArmor { get; private set; } = 20f;
     [field: SerializeField] public float Speed { get; private set; } = 2.5f;
     [field: SerializeField] public int Damage { get; private set; } = 1;
+    [field: SerializeField] public int GoldReward { get; private set; } = DefaultGoldReward;
 
     public float MaxHP { get; private set; }
     public float CurrentHP { get; private set; }
@@ -17,11 +18,16 @@ public class Enemy : MonoBehaviour
     public float CurrentArmor { get; private set; }
     public bool IsDead => CurrentHP <= ZeroValue;
 
+    public static event Action<Vector3, float, bool, bool> OnAnyEnemyDamaged;
+    public static event Action<Vector3, int> OnAnyEnemyGoldDropped;
+
     public event Action<Enemy> OnDied;
     public event Action<float, float> OnHealthChanged;
     public event Action<float, float> OnArmorChanged;
 
     private const float ZeroValue = 0f;
+    private const int ZeroInt = 0;
+    private const int DefaultGoldReward = 5;
     private const float WaypointArrivalThreshold = 0.05f;
     private const float GlobalSpeedMultiplier = 1f / 3f;
 
@@ -84,19 +90,22 @@ public class Enemy : MonoBehaviour
     {
         if (IsDead) return;
 
-        // กฎเกณฑ์ Type A: หากมีเกราะอยู่ จะไม่สามารถติดคริติคอลได้ทั้งก้อน
-        if (CurrentArmor > ZeroValue)
-        {
-            float effectiveDamage = rawDamage;
+        bool hitArmor = CurrentArmor > ZeroValue;
+        float dealtDamage;
 
-            if (effectiveDamage <= CurrentArmor)
+        // กฎเกณฑ์ Type A: หากมีเกราะอยู่ จะไม่สามารถติดคริติคอลได้ทั้งก้อน
+        if (hitArmor)
+        {
+            dealtDamage = rawDamage;
+
+            if (dealtDamage <= CurrentArmor)
             {
-                CurrentArmor -= effectiveDamage;
+                CurrentArmor -= dealtDamage;
                 OnArmorChanged?.Invoke(CurrentArmor, MaxArmor);
             }
             else
             {
-                float excessDamage = effectiveDamage - CurrentArmor;
+                float excessDamage = dealtDamage - CurrentArmor;
                 CurrentArmor = ZeroValue;
                 CurrentHP = Mathf.Max(ZeroValue, CurrentHP - excessDamage);
                 OnArmorChanged?.Invoke(CurrentArmor, MaxArmor);
@@ -105,13 +114,25 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-            float effectiveDamage = isCrit ? rawDamage * critMultiplier : rawDamage;
-            CurrentHP = Mathf.Max(ZeroValue, CurrentHP - effectiveDamage);
+            dealtDamage = isCrit ? rawDamage * critMultiplier : rawDamage;
+            CurrentHP = Mathf.Max(ZeroValue, CurrentHP - dealtDamage);
             OnHealthChanged?.Invoke(CurrentHP, MaxHP);
         }
 
+        OnAnyEnemyDamaged?.Invoke(transform.position, dealtDamage, isCrit && !hitArmor, hitArmor);
+
         if (IsDead)
         {
+            if (GoldReward > ZeroInt)
+            {
+                if (GameSession.Instance != null)
+                {
+                    GameSession.Instance.AddGold(GoldReward);
+                }
+
+                OnAnyEnemyGoldDropped?.Invoke(transform.position, GoldReward);
+            }
+
             Dead();
         }
     }

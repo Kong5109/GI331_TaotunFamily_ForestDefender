@@ -87,6 +87,7 @@ GameObject:
   - component: {fileID: 7043216642441328913}
   - component: {fileID: 8332706649285816067}
   - component: {fileID: 2152097703183382254}
+  - component: {fileID: 5878784599933401749}
   m_Layer: 0
   m_Name: Enemy_Zombie
   m_TagString: Untagged
@@ -190,6 +191,20 @@ MonoBehaviour:
   <DefaultArmor>k__BackingField: 60
   <Speed>k__BackingField: 1.6
   <Damage>k__BackingField: 15
+--- !u!114 &5878784599933401749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1841316135651586041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ec7811f3dabca4db8405c762df3e51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
+  <TargetEnemy>k__BackingField: {fileID: 2152097703183382254}
+  <HitSfxId>k__BackingField: 21
 --- !u!1 &2171939806724520975
 GameObject:
   m_ObjectHideFlags: 0
@@ -692,7 +707,7 @@ MonoBehaviour:
   m_text: 60
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 0}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

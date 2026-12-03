@@ -41,6 +41,8 @@ public class TowerSystem : MonoBehaviour
     public TowerState CurrentState { get; private set; } = TowerState.Idle;
     public Enemy CurrentTarget { get; private set; }
 
+    public event Action OnFired;
+
     private const float ZeroValue = 0f;
     private const float PercentDivisor = 100f;
     private const float PercentBase = 1f;
@@ -207,6 +209,7 @@ public class TowerSystem : MonoBehaviour
         }
 
         attackCooldownTimer = Rate > ZeroValue ? (PercentBase / Rate) : PercentBase;
+        OnFired?.Invoke();
     }
     #endregion
 

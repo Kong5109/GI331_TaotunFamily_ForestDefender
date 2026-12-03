@@ -23,10 +23,28 @@ public class TowerPlacement : MonoBehaviour
     [field: SerializeField] public Color ValidColor { get; private set; } = new Color(0f, 1f, 0f, 0.6f);
     [field: SerializeField] public Color InvalidColor { get; private set; } = new Color(1f, 0f, 0f, 0.6f);
 
+    [field: Header("Slot Affordability Colors")]
+    [field: SerializeField] public Color AffordableCostColor { get; private set; } = new Color(1f, 0.84f, 0.15f, 1f);
+    [field: SerializeField] public Color UnaffordableCostColor { get; private set; } = new Color(1f, 0.28f, 0.28f, 1f);
+    [field: SerializeField] public Color AffordableIconColor { get; private set; } = Color.white;
+    [field: SerializeField] public Color UnaffordableIconColor { get; private set; } = new Color(0.45f, 0.45f, 0.45f, 0.65f);
+
+    [field: Header("Range Indicator")]
+    [field: SerializeField] public Color RangeValidColor { get; private set; } = new Color(0.2f, 0.95f, 0.55f, 0.75f);
+    [field: SerializeField] public Color RangeInvalidColor { get; private set; } = new Color(1f, 0.25f, 0.25f, 0.75f);
+
     public bool isDragTower { get; private set; }
     public int SelectTowerIndex { get; private set; } = InvalidIndex;
 
     public event Action<TowerSO, int> OnTowerPlaced;
+
+    private struct SlotViewCache
+    {
+        public Button Button;
+        public Image IconImage;
+        public TextMeshProUGUI TmpCostText;
+        public Text LegacyCostText;
+    }
 
     private const float ZeroValue = 0f;
     private const float ZeroAngle = 0f;
@@ -35,14 +53,23 @@ public class TowerPlacement : MonoBehaviour
     private const int FirstIndex = 0;
     private const int ZeroCost = 0;
     private const int GhostSortingOrder = 50;
+    private const int RangeSortingOrder = 49;
+    private const int RangeCircleSegments = 48;
+    private const float RangeLineWidth = 0.06f;
+    private const float PercentDivisor = 100f;
+    private const float BaseMultiplier = 1f;
+    private const string RangeShaderName = "Sprites/Default";
 
     private Camera mainCamera;
     private GameObject ghostPreviewObject;
     private SpriteRenderer ghostSpriteRenderer;
+    private LineRenderer rangeLineRenderer;
     private Vector3 currentSnappedPosition;
     private Vector2 lastScreenPosition;
     private bool isCurrentPlacementValid;
+    private bool isGoldSubscribed;
     private readonly HashSet<Vector2Int> occupiedCells = new();
+    private readonly List<SlotViewCache> slotViewCaches = new();
     #endregion
 
     #region Unity Lifecycle Methods
@@ -52,9 +79,21 @@ public class TowerPlacement : MonoBehaviour
         InitializeGhostPreview();
     }
 
+    private void OnEnable()
+    {
+        SubscribeGoldEvents();
+        RefreshSlotAffordability(GetCurrentGold());
+    }
+
     private void Start()
     {
+        SubscribeGoldEvents();
         StartRandomTower();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeGoldEvents();
     }
 
     private void OnDrawGizmosSelected()
@@ -90,10 +129,16 @@ public class TowerPlacement : MonoBehaviour
     {
         if (TowerSlotUI == null) return;
 
+        slotViewCaches.Clear();
+
         for (int i = 0; i < TowerSlotUI.Count; i++)
         {
             GameObject slotObj = TowerSlotUI[i];
-            if (slotObj == null) continue;
+            if (slotObj == null)
+            {
+                slotViewCaches.Add(default);
+                continue;
+            }
 
             if (i < randomTowers.Count)
             {
@@ -105,19 +150,23 @@ public class TowerPlacement : MonoBehaviour
             }
             else
             {
+                slotViewCaches.Add(default);
                 slotObj.SetActive(false);
             }
         }
+
+        RefreshSlotAffordability(GetCurrentGold());
     }
 
     public void OnSlotPointerDown(int slotIndex, Vector2 screenPosition)
     {
         if (slotIndex < FirstIndex || slotIndex >= randomTowers.Count) return;
 
+        TowerSO selectedTower = randomTowers[slotIndex];
+        if (selectedTower == null || !CanAffordTowerCost(selectedTower.Cost)) return;
+
         SelectTowerIndex = slotIndex;
         isDragTower = true;
-
-        TowerSO selectedTower = randomTowers[SelectTowerIndex];
         Sprite ghostSprite = selectedTower.Icon != null ? selectedTower.Icon : DefaultIcon;
 
         if (ghostSprite == null && selectedTower.TowerPrefab != null)
@@ -129,6 +178,7 @@ public class TowerPlacement : MonoBehaviour
         }
 
         ghostSpriteRenderer.sprite = ghostSprite;
+        UpdateRangeIndicatorRadius(GetEffectiveTowerRange(selectedTower));
         ghostPreviewObject.SetActive(true);
 
         DragGridSnap(screenPosition);
@@ -172,6 +222,7 @@ public class TowerPlacement : MonoBehaviour
 
         isCurrentPlacementValid = CheckPlacementValidity(currentSnappedPosition);
         ghostSpriteRenderer.color = isCurrentPlacementValid ? ValidColor : InvalidColor;
+        UpdateRangeIndicatorColor(isCurrentPlacementValid);
     }
 
     public void PlaceTower()
@@ -226,7 +277,54 @@ public class TowerPlacement : MonoBehaviour
         ghostPreviewObject.transform.SetParent(transform);
         ghostSpriteRenderer = ghostPreviewObject.AddComponent<SpriteRenderer>();
         ghostSpriteRenderer.sortingOrder = GhostSortingOrder;
+
+        GameObject rangeObj = new GameObject("RangeIndicator");
+        rangeObj.transform.SetParent(ghostPreviewObject.transform, false);
+        rangeLineRenderer = rangeObj.AddComponent<LineRenderer>();
+        rangeLineRenderer.useWorldSpace = false;
+        rangeLineRenderer.loop = true;
+        rangeLineRenderer.positionCount = RangeCircleSegments;
+        rangeLineRenderer.startWidth = RangeLineWidth;
+        rangeLineRenderer.endWidth = RangeLineWidth;
+        rangeLineRenderer.sortingOrder = RangeSortingOrder;
+        Shader lineShader = Shader.Find(RangeShaderName);
+        if (lineShader != null)
+        {
+            rangeLineRenderer.material = new Material(lineShader);
+        }
+
         ghostPreviewObject.SetActive(false);
+    }
+
+    private float GetEffectiveTowerRange(TowerSO towerData)
+    {
+        if (towerData == null) return ZeroValue;
+
+        float buffPercent = GameSession.Instance != null ? GameSession.Instance.BuffRange : ZeroValue;
+        return Mathf.Max(ZeroValue, towerData.Range * (BaseMultiplier + (buffPercent / PercentDivisor)));
+    }
+
+    private void UpdateRangeIndicatorRadius(float radius)
+    {
+        if (rangeLineRenderer == null) return;
+
+        float angleStep = (Mathf.PI * 2f) / RangeCircleSegments;
+        for (int i = 0; i < RangeCircleSegments; i++)
+        {
+            float angle = i * angleStep;
+            float x = Mathf.Cos(angle) * radius;
+            float y = Mathf.Sin(angle) * radius;
+            rangeLineRenderer.SetPosition(i, new Vector3(x, y, ZeroValue));
+        }
+    }
+
+    private void UpdateRangeIndicatorColor(bool isValid)
+    {
+        if (rangeLineRenderer == null) return;
+
+        Color targetColor = isValid ? RangeValidColor : RangeInvalidColor;
+        rangeLineRenderer.startColor = targetColor;
+        rangeLineRenderer.endColor = targetColor;
     }
 
     private void SetupSlotVisuals(GameObject slotObj, TowerSO towerData)
@@ -243,14 +341,91 @@ public class TowerPlacement : MonoBehaviour
         if (tmpText != null)
         {
             tmpText.text = towerData.Cost.ToString();
-            return;
         }
 
-        Text legacyText = slotObj.GetComponentInChildren<Text>(true);
+        Text legacyText = tmpText == null ? slotObj.GetComponentInChildren<Text>(true) : null;
         if (legacyText != null)
         {
             legacyText.text = towerData.Cost.ToString();
         }
+
+        slotViewCaches.Add(new SlotViewCache
+        {
+            Button = button,
+            IconImage = buttonImage,
+            TmpCostText = tmpText,
+            LegacyCostText = legacyText
+        });
+    }
+
+    private void SubscribeGoldEvents()
+    {
+        if (isGoldSubscribed || GameSession.Instance == null) return;
+
+        GameSession.Instance.OnGoldChanged += HandleGoldChanged;
+        isGoldSubscribed = true;
+    }
+
+    private void UnsubscribeGoldEvents()
+    {
+        if (!isGoldSubscribed) return;
+
+        if (GameSession.Instance != null)
+        {
+            GameSession.Instance.OnGoldChanged -= HandleGoldChanged;
+        }
+
+        isGoldSubscribed = false;
+    }
+
+    private void HandleGoldChanged(int currentGold)
+    {
+        RefreshSlotAffordability(currentGold);
+    }
+
+    private void RefreshSlotAffordability(int currentGold)
+    {
+        int count = Mathf.Min(slotViewCaches.Count, randomTowers.Count);
+        for (int i = 0; i < count; i++)
+        {
+            TowerSO towerData = randomTowers[i];
+            if (towerData == null) continue;
+
+            SlotViewCache cache = slotViewCaches[i];
+            bool canAfford = towerData.Cost <= ZeroCost || currentGold >= towerData.Cost;
+
+            if (cache.Button != null)
+            {
+                cache.Button.interactable = canAfford;
+            }
+
+            if (cache.IconImage != null)
+            {
+                cache.IconImage.color = canAfford ? AffordableIconColor : UnaffordableIconColor;
+            }
+
+            Color targetCostColor = canAfford ? AffordableCostColor : UnaffordableCostColor;
+            if (cache.TmpCostText != null)
+            {
+                cache.TmpCostText.color = targetCostColor;
+            }
+            else if (cache.LegacyCostText != null)
+            {
+                cache.LegacyCostText.color = targetCostColor;
+            }
+        }
+    }
+
+    private int GetCurrentGold()
+    {
+        return GameSession.Instance != null ? GameSession.Instance.CurrentGold : ZeroCost;
+    }
+
+    private bool CanAffordTowerCost(int cost)
+    {
+        if (cost <= ZeroCost) return true;
+
+        return GameSession.Instance != null && GameSession.Instance.CurrentGold >= cost;
     }
 
     private void SetupSlotInteraction(GameObject slotObj, int slotIndex)
