@@ -33,6 +33,9 @@ public class IAPManager : MonoBehaviour
     [field: SerializeField] public int Gem500RewardAmount { get; private set; } = DefaultGem500RewardAmount;
     [field: SerializeField] public string DoubleGemProductId { get; private set; } = DefaultDoubleGemProductId;
 
+    [field: Header("Testing")]
+    [field: SerializeField] public bool UseFakeStore { get; private set; } = true;
+
     public bool IsInitialized { get; private set; }
     public bool IsPurchaseInProgress { get; private set; }
 
@@ -44,6 +47,7 @@ public class IAPManager : MonoBehaviour
     private const string DefaultGem500ProductId = "gem_500";
     private const int DefaultGem500RewardAmount = 500;
     private const string DefaultDoubleGemProductId = "gem_x2";
+    private const string FakeStoreName = "fake";
     private const int MinPurchaseQuantity = 1;
     private const int FirstItemIndex = 0;
 
@@ -126,7 +130,9 @@ public class IAPManager : MonoBehaviour
     #region Private Methods
     private async void InitializeStoreAsync()
     {
-        _storeController = UnityIAPServices.StoreController();
+        _storeController = UseFakeStore
+            ? UnityIAPServices.StoreController(FakeStoreName)
+            : UnityIAPServices.StoreController();
         SubscribeStoreEvents();
 
         try

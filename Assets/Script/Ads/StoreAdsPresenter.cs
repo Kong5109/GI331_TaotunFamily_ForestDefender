@@ -33,7 +33,7 @@ public class StoreAdsPresenter : MonoBehaviour
         adsManager.ShowBanner();
         adsManager.LoadRewardedAd();
 
-        RefreshWatchAdButton(adsManager.IsRewardedAdReady);
+        RefreshWatchAdButton(adsManager.CanShowRewardedInCurrentMode);
     }
 
     private void OnDisable()
@@ -121,17 +121,18 @@ public class StoreAdsPresenter : MonoBehaviour
 
     private void HandleRewardedAvailabilityChanged(bool isReady)
     {
-        RefreshWatchAdButton(isReady);
+        bool canShow = isReady || (AdsManager.HasInstance && AdsManager.Instance.CanShowRewardedInCurrentMode);
+        RefreshWatchAdButton(canShow);
     }
 
     private void HandleRewardedCompleted(int rewardAmount)
     {
-        RefreshWatchAdButton(AdsManager.HasInstance && AdsManager.Instance.IsRewardedAdReady);
+        RefreshWatchAdButton(AdsManager.HasInstance && AdsManager.Instance.CanShowRewardedInCurrentMode);
     }
 
     private void HandleRewardedFailed(string errorMessage)
     {
-        RefreshWatchAdButton(AdsManager.HasInstance && AdsManager.Instance.IsRewardedAdReady);
+        RefreshWatchAdButton(AdsManager.HasInstance && AdsManager.Instance.CanShowRewardedInCurrentMode);
     }
     #endregion
 }

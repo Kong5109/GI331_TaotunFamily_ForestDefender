@@ -44,8 +44,13 @@ public class AdsManager : MonoBehaviour
     [field: SerializeField] public int RewardGemAmount { get; private set; } = DefaultRewardGemAmount;
     [field: SerializeField] public bool EnableDebugLogs { get; private set; } = true;
 
+    [field: Header("Test Mode")]
+    [field: SerializeField] public bool EnableTestMode { get; private set; } = true;
+    [field: SerializeField] public bool SimulateRewardWhenUnavailableInTestMode { get; private set; } = true;
+
     public bool IsInitialized { get; private set; }
     public bool IsRewardedAdReady => _rewardedAd != null && _rewardedAd.IsAdReady();
+    public bool CanShowRewardedInCurrentMode => IsRewardedAdReady || (EnableTestMode && SimulateRewardWhenUnavailableInTestMode);
 
     public event Action<bool> OnRewardedAdAvailabilityChanged;
     public event Action<int> OnRewardedAdCompleted;
@@ -58,11 +63,14 @@ public class AdsManager : MonoBehaviour
     private const string MissingBannerIdWarning = "Banner Ad Unit ID is not configured.";
     private const string MissingRewardedIdWarning = "Rewarded Ad Unit ID is not configured.";
     private const string RewardedNotReadyMessage = "Rewarded ad is not ready yet.";
+    private const string TestSuiteMetaKey = "is_test_suite";
+    private const string TestSuiteMetaEnable = "enable";
 
     private static AdsManager instance;
 
     private LevelPlayBannerAd _bannerAd;
     private LevelPlayRewardedAd _rewardedAd;
+    private TestAdOverlay _testOverlay;
     private bool _isInitializing;
     private bool _isBannerLoaded;
     private bool _shouldShowBanner;
@@ -117,25 +125,38 @@ public class AdsManager : MonoBehaviour
         }
 
         _isInitializing = true;
+
+        if (EnableTestMode)
+        {
+            LevelPlay.SetMetaData(TestSuiteMetaKey, TestSuiteMetaEnable);
+            Log("LevelPlay Test Mode metadata enabled.");
+        }
+
         LevelPlay.OnInitSuccess += HandleInitSuccess;
         LevelPlay.OnInitFailed += HandleInitFailed;
         LevelPlay.Init(appKey);
     }
 
     /// <summary>
-    /// Displays the bottom-center banner ad once loaded.
+    /// Displays the bottom-center banner ad once loaded, or shows a Test Banner in Test Mode.
     /// </summary>
     public void ShowBanner()
     {
         _shouldShowBanner = true;
 
-        if (!IsInitialized || _bannerAd == null) return;
-
-        if (_isBannerLoaded)
+        if (IsInitialized && _bannerAd != null && _isBannerLoaded)
         {
+            _testOverlay?.SetBannerVisible(false);
             _bannerAd.ShowAd();
+            return;
         }
-        else
+
+        if (EnableTestMode)
+        {
+            GetOrCreateTestOverlay().SetBannerVisible(true);
+        }
+
+        if (IsInitialized && _bannerAd != null && !_isBannerLoaded)
         {
             _bannerAd.LoadAd();
         }
@@ -148,6 +169,7 @@ public class AdsManager : MonoBehaviour
     {
         _shouldShowBanner = false;
         _bannerAd?.HideAd();
+        _testOverlay?.SetBannerVisible(false);
     }
 
     /// <summary>
@@ -166,16 +188,26 @@ public class AdsManager : MonoBehaviour
     /// </summary>
     public bool ShowRewardedAd()
     {
-        if (!IsRewardedAdReady)
+        if (IsRewardedAdReady)
         {
-            LogWarning(RewardedNotReadyMessage);
-            OnRewardedAdFailed?.Invoke(RewardedNotReadyMessage);
-            LoadRewardedAd();
-            return false;
+            _rewardedAd.ShowAd();
+            return true;
         }
 
-        _rewardedAd.ShowAd();
-        return true;
+        if (EnableTestMode && SimulateRewardWhenUnavailableInTestMode)
+        {
+            Log("Test Mode fallback: Showing simulated rewarded ad overlay.");
+            GetOrCreateTestOverlay().ShowRewarded(
+                RewardGemAmount,
+                HandleTestRewardedCompleted,
+                HandleTestRewardedCancelled);
+            return true;
+        }
+
+        LogWarning(RewardedNotReadyMessage);
+        OnRewardedAdFailed?.Invoke(RewardedNotReadyMessage);
+        LoadRewardedAd();
+        return false;
     }
     #endregion
 
@@ -306,6 +338,7 @@ public class AdsManager : MonoBehaviour
 
         if (_shouldShowBanner)
         {
+            _testOverlay?.SetBannerVisible(false);
             _bannerAd?.ShowAd();
         }
         else
@@ -364,6 +397,31 @@ public class AdsManager : MonoBehaviour
     {
         Log("Rewarded ad closed.");
         OnRewardedAdAvailabilityChanged?.Invoke(false);
+        LoadRewardedAd();
+    }
+
+    private TestAdOverlay GetOrCreateTestOverlay()
+    {
+        if (_testOverlay != null) return _testOverlay;
+
+        GameObject overlayObject = new GameObject(nameof(TestAdOverlay));
+        overlayObject.transform.SetParent(transform, false);
+        _testOverlay = overlayObject.AddComponent<TestAdOverlay>();
+        return _testOverlay;
+    }
+
+    private void HandleTestRewardedCompleted()
+    {
+        PlayerSaveDataController.Instance.AddGem(RewardGemAmount);
+        Log($"Test rewarded ad completed. Granted {RewardGemAmount} Gems.");
+        OnRewardedAdCompleted?.Invoke(RewardGemAmount);
+        LoadRewardedAd();
+    }
+
+    private void HandleTestRewardedCancelled(string reason)
+    {
+        LogWarning(reason);
+        OnRewardedAdFailed?.Invoke(reason);
         LoadRewardedAd();
     }
 
