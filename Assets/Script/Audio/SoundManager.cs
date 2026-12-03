@@ -136,6 +136,23 @@ public class SoundManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Retrieves the AudioClip and effective SFX volume for a given SoundId.
+    /// </summary>
+    public bool TryGetSfxClip(SoundId id, out AudioClip clip, out float effectiveVolume)
+    {
+        if (id != SoundId.None && _soundLookup.TryGetValue(id, out SoundEntry entry) && entry.Clip != null)
+        {
+            clip = entry.Clip;
+            effectiveVolume = entry.Volume * SfxVolume;
+            return true;
+        }
+
+        clip = null;
+        effectiveVolume = 0f;
+        return false;
+    }
+
+    /// <summary>
     /// Rebuilds the internal SoundId lookup dictionary after Inspector or editor changes.
     /// </summary>
     public void RebuildLookup()

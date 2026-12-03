@@ -3,6 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
+public class TimedEnemyEntry
+{
+    [field: SerializeField] public GameObject Prefab { get; set; }
+    [field: SerializeField] [field: Min(0f)] public float UnlockAfterSeconds { get; set; }
+}
+
 public class EnemySpawner : MonoBehaviour
 {
     #region Variables & Properties
@@ -66,6 +73,7 @@ public class EnemySpawner : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private List<GameObject> enemyPrefabs = new();
+    [SerializeField] private List<TimedEnemyEntry> timedEnemyEntries = new();
     [SerializeField] private List<Transform> waypoints = new();
     [SerializeField] private CoreTower coreTower;
 
@@ -73,6 +81,8 @@ public class EnemySpawner : MonoBehaviour
     private readonly Dictionary<int, Queue<Enemy>> enemyPools = new();
     private readonly Dictionary<Enemy, int> enemyPrefabIndexMap = new();
     private readonly List<GameObject> validSpawnPrefabs = new();
+    private readonly List<float> validPrefabUnlockTimes = new();
+    private readonly List<int> unlockedPrefabIndicesBuffer = new();
     private Coroutine spawnLoopCoroutine;
     #endregion
 
@@ -135,16 +145,31 @@ public class EnemySpawner : MonoBehaviour
     private void InitializeEnemyPool()
     {
         validSpawnPrefabs.Clear();
+        validPrefabUnlockTimes.Clear();
         enemyPools.Clear();
         enemyPrefabIndexMap.Clear();
 
-        if (enemyPrefabs != null)
+        if (timedEnemyEntries != null && timedEnemyEntries.Count > 0)
+        {
+            for (int i = 0; i < timedEnemyEntries.Count; i++)
+            {
+                TimedEnemyEntry entry = timedEnemyEntries[i];
+                if (entry != null && entry.Prefab != null)
+                {
+                    validSpawnPrefabs.Add(entry.Prefab);
+                    validPrefabUnlockTimes.Add(Mathf.Max(ZeroValue, entry.UnlockAfterSeconds));
+                }
+            }
+        }
+
+        if (validSpawnPrefabs.Count == 0 && enemyPrefabs != null)
         {
             for (int i = 0; i < enemyPrefabs.Count; i++)
             {
                 if (enemyPrefabs[i] != null)
                 {
                     validSpawnPrefabs.Add(enemyPrefabs[i]);
+                    validPrefabUnlockTimes.Add(ZeroValue);
                 }
             }
         }
@@ -152,6 +177,7 @@ public class EnemySpawner : MonoBehaviour
         if (validSpawnPrefabs.Count == 0 && enemyPrefab != null)
         {
             validSpawnPrefabs.Add(enemyPrefab);
+            validPrefabUnlockTimes.Add(ZeroValue);
         }
 
         if (validSpawnPrefabs.Count == 0) return;
@@ -338,15 +364,40 @@ public class EnemySpawner : MonoBehaviour
     {
         if (validSpawnPrefabs.Count == 0 || waypoints == null || waypoints.Count < MinWaypointCount) return;
 
-        int prefabIndex = RestrictToSingleEnemyType
-            ? Mathf.Clamp(PrimaryEnemyIndex, FirstIndex, validSpawnPrefabs.Count - CycleIncrement)
-            : UnityEngine.Random.Range(FirstIndex, validSpawnPrefabs.Count);
+        int prefabIndex = SelectEnemyPrefabIndex();
 
         Enemy enemy = GetEnemyFromPool(prefabIndex);
         activeEnemies.Add(enemy);
         enemy.OnDied += HandleEnemyDied;
 
         enemy.Initialize(waypoints, ZeroValue, UseDefaultStat, ZeroValue, 0);
+    }
+
+    private int SelectEnemyPrefabIndex()
+    {
+        if (timedEnemyEntries != null && timedEnemyEntries.Count > 0)
+        {
+            unlockedPrefabIndicesBuffer.Clear();
+            for (int i = 0; i < validPrefabUnlockTimes.Count; i++)
+            {
+                if (SurvivalTime >= validPrefabUnlockTimes[i])
+                {
+                    unlockedPrefabIndicesBuffer.Add(i);
+                }
+            }
+
+            if (unlockedPrefabIndicesBuffer.Count == 0)
+            {
+                return FirstIndex;
+            }
+
+            int pick = UnityEngine.Random.Range(FirstIndex, unlockedPrefabIndicesBuffer.Count);
+            return unlockedPrefabIndicesBuffer[pick];
+        }
+
+        return RestrictToSingleEnemyType
+            ? Mathf.Clamp(PrimaryEnemyIndex, FirstIndex, validSpawnPrefabs.Count - CycleIncrement)
+            : UnityEngine.Random.Range(FirstIndex, validSpawnPrefabs.Count);
     }
 
     private void HandleEnemyDied(Enemy enemy)

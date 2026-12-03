@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffSO
   <Icon>k__BackingField: {fileID: 21300000, guid: 5e82896d2b7e2c24cb7247f09e012d14, type: 3}
   <Name>k__BackingField: Pure Cri
-  <Cost>k__BackingField: 100
+  <Cost>k__BackingField: 380
   <Damage>k__BackingField: 0
   <Range>k__BackingField: 0
   <Rate>k__BackingField: 0
-  <CriRate>k__BackingField: 30
-  <CriDmg>k__BackingField: 40
+  <CriRate>k__BackingField: 35
+  <CriDmg>k__BackingField: 60
   <GoldPerSec>k__BackingField: 0

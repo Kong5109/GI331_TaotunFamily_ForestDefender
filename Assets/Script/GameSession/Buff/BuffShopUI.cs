@@ -63,6 +63,10 @@ public class BuffShopUI : MonoBehaviour
     private void OnEnable()
     {
         SubscribeEvents();
+
+        int currentGold = GameSession.Instance != null ? GameSession.Instance.CurrentGold : 0;
+        RefreshShopSlotsAffordability(currentGold);
+        UpdateBuyButtonState();
     }
 
     private void Start()
@@ -270,9 +274,22 @@ public class BuffShopUI : MonoBehaviour
 
     private void HandleGoldChanged(int currentGold)
     {
+        RefreshShopSlotsAffordability(currentGold);
+
         if (SelectedShopBuff == null) return;
 
         UpdateBuyButtonState();
+    }
+
+    private void RefreshShopSlotsAffordability(int currentGold)
+    {
+        for (int i = 0; i < spawnedShopSlots.Count; i++)
+        {
+            BuffSlot slot = spawnedShopSlots[i];
+            if (slot == null || slot.BuffData == null) continue;
+
+            slot.SetAffordable(currentGold >= slot.BuffData.Cost);
+        }
     }
 
     private void UpdateBuyButtonState()

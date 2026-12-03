@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 2112420088295554041}
   - component: {fileID: 4945857566960588689}
   - component: {fileID: 9076502223933304069}
+  - component: {fileID: 4219990038173251023}
   m_Layer: 0
   m_Name: Double Arrow Tower
   m_TagString: Untagged
@@ -240,7 +241,9 @@ MonoBehaviour:
     m_Bits: 1
   <IsPierce>k__BackingField: 0
   <ProjectileSpeed>k__BackingField: 12
-  <InitialPoolSize>k__BackingField: 10
+  <InitialPoolSize>k__BackingField: 16
+  <ShotsPerAttack>k__BackingField: 2
+  <BurstShotDelay>k__BackingField: 0.1
   <CurrentLevel>k__BackingField: 1
 --- !u!114 &9076502223933304069
 MonoBehaviour:
@@ -256,3 +259,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TowerFireSfx
   <TargetTower>k__BackingField: {fileID: 4945857566960588689}
   <FireSfxId>k__BackingField: 31
+  <UseLoopingFireAudio>k__BackingField: 0
+--- !u!114 &4219990038173251023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5476453532422198614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eea800f263ac6449a19dad6fe68183d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerJuiceFeedback
+  <TargetTower>k__BackingField: {fileID: 4945857566960588689}
+  <Duration>k__BackingField: 0.12
+  <SquashScale>k__BackingField: {x: 1.18, y: 0.84}

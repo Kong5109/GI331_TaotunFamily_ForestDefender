@@ -37,6 +37,7 @@ public class TowerPlacement : MonoBehaviour
     public int SelectTowerIndex { get; private set; } = InvalidIndex;
 
     public event Action<TowerSO, int> OnTowerPlaced;
+    public event Action<Vector3> OnTowerPlacedAtPosition;
 
     private struct SlotViewCache
     {
@@ -59,6 +60,8 @@ public class TowerPlacement : MonoBehaviour
     private const float PercentDivisor = 100f;
     private const float BaseMultiplier = 1f;
     private const string RangeShaderName = "Sprites/Default";
+    private const string CostTextObjectName = "Cost (Text)";
+    private const string NameTextObjectName = "Name (Text)";
 
     private Camera mainCamera;
     private GameObject ghostPreviewObject;
@@ -250,6 +253,7 @@ public class TowerPlacement : MonoBehaviour
                 }
 
                 OnTowerPlaced?.Invoke(towerData, Mathf.RoundToInt(initialLevel));
+                OnTowerPlacedAtPosition?.Invoke(currentSnappedPosition);
             }
         }
 
@@ -346,7 +350,16 @@ public class TowerPlacement : MonoBehaviour
             buttonImage.sprite = towerData.Icon != null ? towerData.Icon : DefaultIcon;
         }
 
-        TextMeshProUGUI tmpText = slotObj.GetComponentInChildren<TextMeshProUGUI>(true);
+        Transform nameTr = slotObj.transform.Find(NameTextObjectName);
+        if (nameTr != null && nameTr.TryGetComponent<TextMeshProUGUI>(out var nameTmp))
+        {
+            nameTmp.text = towerData.TowerName;
+        }
+
+        Transform costTr = slotObj.transform.Find(CostTextObjectName);
+        TextMeshProUGUI tmpText = costTr != null
+            ? costTr.GetComponent<TextMeshProUGUI>()
+            : slotObj.GetComponentInChildren<TextMeshProUGUI>(true);
         if (tmpText != null)
         {
             tmpText.text = towerData.Cost.ToString();

@@ -16,8 +16,8 @@ MonoBehaviour:
   <TowerName>k__BackingField: Double Arrow Tower
   <Cost>k__BackingField: 250
   <TowerPrefab>k__BackingField: {fileID: 5476453532422198614, guid: e42dae739aaeabc4f86109f1bd85459f, type: 3}
-  <BaseDamage>k__BackingField: 18
-  <Range>k__BackingField: 6
-  <Rate>k__BackingField: 2.1
+  <BaseDamage>k__BackingField: 11
+  <Range>k__BackingField: 3.6
+  <Rate>k__BackingField: 1.75
   <CriRate>k__BackingField: 15
   <CriDmg>k__BackingField: 1.6

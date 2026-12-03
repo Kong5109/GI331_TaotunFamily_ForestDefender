@@ -312,7 +312,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonLevelSender
   <TargetButton>k__BackingField: {fileID: 132261573}
-  <SceneName>k__BackingField: SandBox
+  <SceneName>k__BackingField: Map3
 --- !u!114 &132261573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2974,7 +2974,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonLevelSender
   <TargetButton>k__BackingField: {fileID: 778061556}
-  <SceneName>k__BackingField: SandBox
+  <SceneName>k__BackingField: Map1
 --- !u!114 &778061556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3784,6 +3784,26 @@ PrefabInstance:
       propertyPath: <ProductId>k__BackingField
       value: gem_x2
       objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 48418a8809a8426449b3de3c95f1e77e, type: 3}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7452051133642371296, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -4266,17 +4286,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: MAIN MENU
+  m_text: ForestDefender
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: c8a86a4baf855fb4da16312f49402425, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294768629
-  m_fontColor: {r: 0.96, g: 0.97, b: 0.99, a: 1}
+  m_fontColor: {r: 1, g: 0.84, b: 0.15, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4845,7 +4865,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonLevelSender
   <TargetButton>k__BackingField: {fileID: 1264765345}
-  <SceneName>k__BackingField: SandBox
+  <SceneName>k__BackingField: Map2
 --- !u!114 &1264765345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6141,6 +6161,26 @@ PrefabInstance:
     - target: {fileID: 6750030468591556953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
       propertyPath: <ProductId>k__BackingField
       value: gem_500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d08c5b3d11464ee41b6f2f00c18d737b, type: 3}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6831266747809405953, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7452051133642371296, guid: e137ae771f9b4644ca80df0311fdb850, type: 3}
       propertyPath: m_AnchorMax.x

@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
     [field: SerializeField] public float Speed { get; private set; } = 2.5f;
     [field: SerializeField] public int Damage { get; private set; } = 1;
     [field: SerializeField] public int GoldReward { get; private set; } = DefaultGoldReward;
+    [field: SerializeField] public float DissolveDuration { get; private set; } = DefaultDissolveDuration;
 
     public float MaxHP { get; private set; }
     public float CurrentHP { get; private set; }
@@ -20,26 +21,43 @@ public class Enemy : MonoBehaviour
 
     public static event Action<Vector3, float, bool, bool> OnAnyEnemyDamaged;
     public static event Action<Vector3, int> OnAnyEnemyGoldDropped;
+    public static event Action<Vector3> OnAnyEnemyDeathStarted;
 
     public event Action<Enemy> OnDied;
     public event Action<float, float> OnHealthChanged;
     public event Action<float, float> OnArmorChanged;
 
     private const float ZeroValue = 0f;
+    private const float FullValue = 1f;
     private const int ZeroInt = 0;
     private const int DefaultGoldReward = 5;
+    private const float DefaultDissolveDuration = 0.75f;
     private const float DefaultSpeedMultiplier = 1f;
     private const float MinSpeedMultiplier = 0.1f;
     private const float WaypointArrivalThreshold = 0.05f;
     private const float GlobalSpeedMultiplier = 1f / 3f;
 
+    private static readonly int DissolveAmountPropertyId = Shader.PropertyToID("_DissolveAmount");
+
     private List<Transform> waypoints;
     private int currentWaypointIndex;
     private float statusSpeedMultiplier = DefaultSpeedMultiplier;
     private bool isInitialized;
+    private bool isDying;
+    private float dissolveTimer;
+    private SpriteRenderer cachedSpriteRenderer;
+    private Collider2D cachedCollider;
+    private MaterialPropertyBlock dissolvePropertyBlock;
     #endregion
 
     #region Unity Lifecycle Methods
+    private void Awake()
+    {
+        cachedSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        cachedCollider = GetComponent<Collider2D>();
+        dissolvePropertyBlock = new MaterialPropertyBlock();
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (IsDead) return;
@@ -52,6 +70,12 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
+        if (isDying)
+        {
+            UpdateDissolveDeath();
+            return;
+        }
+
         if (!isInitialized || IsDead) return;
 
         Run();
@@ -71,6 +95,13 @@ public class Enemy : MonoBehaviour
         Speed = speed > ZeroValue ? speed : Speed;
         Damage = damage > 0 ? damage : Damage;
         statusSpeedMultiplier = DefaultSpeedMultiplier;
+        isDying = false;
+        dissolveTimer = ZeroValue;
+        SetDissolveAmount(ZeroValue);
+        if (cachedCollider != null)
+        {
+            cachedCollider.enabled = true;
+        }
 
         if (waypoints != null && waypoints.Count > 0 && waypoints[0] != null)
         {
@@ -142,7 +173,7 @@ public class Enemy : MonoBehaviour
                 OnAnyEnemyGoldDropped?.Invoke(transform.position, GoldReward);
             }
 
-            Dead();
+            StartDissolveDeath();
         }
     }
 
@@ -158,13 +189,60 @@ public class Enemy : MonoBehaviour
 
     public void Dead()
     {
+        isDying = false;
         isInitialized = false;
+        SetDissolveAmount(ZeroValue);
         OnDied?.Invoke(this);
         gameObject.SetActive(false);
     }
     #endregion
 
     #region Private Methods
+    private void StartDissolveDeath()
+    {
+        if (isDying) return;
+
+        OnAnyEnemyDeathStarted?.Invoke(transform.position);
+
+        if (DissolveDuration <= ZeroValue || cachedSpriteRenderer == null)
+        {
+            Dead();
+            return;
+        }
+
+        isDying = true;
+        dissolveTimer = ZeroValue;
+        if (cachedCollider != null)
+        {
+            cachedCollider.enabled = false;
+        }
+    }
+
+    private void UpdateDissolveDeath()
+    {
+        dissolveTimer += Time.deltaTime;
+        float progress = DissolveDuration > ZeroValue ? Mathf.Clamp01(dissolveTimer / DissolveDuration) : FullValue;
+        SetDissolveAmount(progress);
+
+        if (progress >= FullValue)
+        {
+            Dead();
+        }
+    }
+
+    private void SetDissolveAmount(float amount)
+    {
+        if (cachedSpriteRenderer == null) return;
+
+        if (dissolvePropertyBlock == null)
+        {
+            dissolvePropertyBlock = new MaterialPropertyBlock();
+        }
+
+        cachedSpriteRenderer.GetPropertyBlock(dissolvePropertyBlock);
+        dissolvePropertyBlock.SetFloat(DissolveAmountPropertyId, amount);
+        cachedSpriteRenderer.SetPropertyBlock(dissolvePropertyBlock);
+    }
     private void MoveTowardsCurrentWaypoint()
     {
         Transform targetWaypoint = waypoints[currentWaypointIndex];

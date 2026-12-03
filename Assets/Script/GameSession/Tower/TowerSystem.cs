@@ -22,6 +22,10 @@ public class TowerSystem : MonoBehaviour
     [field: SerializeField] public float ProjectileSpeed { get; private set; } = 12f;
     [field: SerializeField] public int InitialPoolSize { get; private set; } = 10;
 
+    [field: Header("Burst Fire Settings")]
+    [field: SerializeField] [field: Min(1)] public int ShotsPerAttack { get; private set; } = DefaultShotsPerAttack;
+    [field: SerializeField] [field: Min(0f)] public float BurstShotDelay { get; private set; } = DefaultBurstShotDelay;
+
     [field: Header("Runtime Stats & Level")]
     [field: SerializeField] public float CurrentLevel { get; private set; } = 1f;
     public float MetaDamageBonusPercent { get; private set; }
@@ -50,12 +54,19 @@ public class TowerSystem : MonoBehaviour
     private const float MinRangeThreshold = 0.1f;
     private const float MinPercentThreshold = 0f;
     private const float MaxPercentThreshold = 100f;
+    private const int DefaultShotsPerAttack = 1;
+    private const int SingleShotDecrement = 1;
+    private const int NoPendingShots = 0;
+    private const float DefaultBurstShotDelay = 0.1f;
     private const int HitBufferSize = 32;
 
     private readonly Collider2D[] hitBuffer = new Collider2D[HitBufferSize];
     private readonly Queue<Projectile> projectilePool = new();
     private ContactFilter2D contactFilter;
     private float attackCooldownTimer;
+    private int pendingBurstShots;
+    private float burstTimer;
+    private Vector2 lastFireDirection = Vector2.right;
     private bool isBuffSubscribed;
     #endregion
 
@@ -88,6 +99,7 @@ public class TowerSystem : MonoBehaviour
     {
         HandleCooldownTimer();
         HandleStateMachine();
+        HandleBurstFire();
     }
 
     private void OnDisable()
@@ -184,13 +196,29 @@ public class TowerSystem : MonoBehaviour
         if (CurrentTarget == null || CurrentTarget.IsDead) return;
 
         CurrentState = TowerState.Attack;
+        FireSingleShot(CurrentTarget);
 
-        Vector2 direction = ((Vector2)CurrentTarget.transform.position - (Vector2)FirePoint.position).normalized;
+        int totalShots = Mathf.Max(DefaultShotsPerAttack, ShotsPerAttack);
+        pendingBurstShots = totalShots - SingleShotDecrement;
+        burstTimer = BurstShotDelay;
+
+        attackCooldownTimer = Rate > ZeroValue ? (PercentBase / Rate) : PercentBase;
+    }
+    #endregion
+
+    #region Private Methods
+    private void FireSingleShot(Enemy target)
+    {
+        Vector2 direction = target != null && !target.IsDead
+            ? ((Vector2)target.transform.position - (Vector2)FirePoint.position).normalized
+            : lastFireDirection;
+
         if (direction == Vector2.zero)
         {
             direction = Vector2.right;
         }
 
+        lastFireDirection = direction;
         bool isCrit = UnityEngine.Random.Range(MinPercentThreshold, MaxPercentThreshold) <= CriRate;
 
         Projectile projectile = GetProjectileFromPool();
@@ -208,12 +236,22 @@ public class TowerSystem : MonoBehaviour
             );
         }
 
-        attackCooldownTimer = Rate > ZeroValue ? (PercentBase / Rate) : PercentBase;
         OnFired?.Invoke();
     }
-    #endregion
 
-    #region Private Methods
+    private void HandleBurstFire()
+    {
+        if (pendingBurstShots <= NoPendingShots) return;
+
+        burstTimer -= Time.deltaTime;
+        if (burstTimer > ZeroValue) return;
+
+        Enemy burstTarget = (CurrentTarget != null && !CurrentTarget.IsDead) ? CurrentTarget : FindEnemy();
+        FireSingleShot(burstTarget);
+
+        pendingBurstShots -= SingleShotDecrement;
+        burstTimer = BurstShotDelay;
+    }
     private void HandleCooldownTimer()
     {
         if (attackCooldownTimer > ZeroValue)

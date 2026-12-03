@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b1ebbe1ac0b67d4f89f7cd63a04e266, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExplosionArea
-  <ExplosionRadius>k__BackingField: 3
+  <ExplosionRadius>k__BackingField: 1.5
   <EnemyLayer>k__BackingField:
     serializedVersion: 2
     m_Bits: 1

@@ -15,6 +15,14 @@ public class BuffSlot : MonoBehaviour
     [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI costText;
     [SerializeField] private Button slotButton;
+
+    [Header("Affordability Colors")]
+    [SerializeField] private Color affordableCostColor = new Color(1f, 0.84f, 0.15f, 1f);
+    [SerializeField] private Color unaffordableCostColor = new Color(1f, 0.28f, 0.28f, 1f);
+    [SerializeField] private Color affordableIconColor = Color.white;
+    [SerializeField] private Color unaffordableIconColor = new Color(0.5f, 0.5f, 0.5f, 0.65f);
+    [SerializeField] private Color affordableNameColor = Color.white;
+    [SerializeField] private Color unaffordableNameColor = new Color(0.65f, 0.65f, 0.65f, 0.8f);
     #endregion
 
     #region Unity Lifecycle Methods
@@ -70,6 +78,24 @@ public class BuffSlot : MonoBehaviour
         if (slotButton != null)
         {
             slotButton.interactable = isInteractable;
+        }
+    }
+
+    public void SetAffordable(bool isAffordable)
+    {
+        if (costText != null)
+        {
+            costText.color = isAffordable ? affordableCostColor : unaffordableCostColor;
+        }
+
+        if (iconImage != null)
+        {
+            iconImage.color = isAffordable ? affordableIconColor : unaffordableIconColor;
+        }
+
+        if (nameText != null)
+        {
+            nameText.color = isAffordable ? affordableNameColor : unaffordableNameColor;
         }
     }
     #endregion

@@ -391,7 +391,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 11cbd2198e814e740bba6693ccf534c5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -460,6 +460,7 @@ GameObject:
   - component: {fileID: 4412546125761475193}
   - component: {fileID: 1684078406292932045}
   - component: {fileID: 2881224014486980182}
+  - component: {fileID: 4906836026813285005}
   m_Layer: 0
   m_Name: Enemy_Dragon
   m_TagString: Untagged
@@ -559,10 +560,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892a0bcc85755b74ab8b231cde57e9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  <DefaultHP>k__BackingField: 160
-  <DefaultArmor>k__BackingField: 50
+  <DefaultHP>k__BackingField: 400
+  <DefaultArmor>k__BackingField: 125
   <Speed>k__BackingField: 2
   <Damage>k__BackingField: 30
+  <GoldReward>k__BackingField: 3
+  <DissolveDuration>k__BackingField: 0.45
 --- !u!114 &2881224014486980182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -577,6 +580,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
   <TargetEnemy>k__BackingField: {fileID: 1684078406292932045}
   <HitSfxId>k__BackingField: 21
+--- !u!114 &4906836026813285005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926551008305868531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26cd237d44b79044cb3e9b10e0035dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyJuiceFeedback
+  <TargetEnemy>k__BackingField: {fileID: 1684078406292932045}
+  <Duration>k__BackingField: 0.1
+  <HitSquashScale>k__BackingField: {x: 1.14, y: 0.86}
 --- !u!1 &8644417942158982293
 GameObject:
   m_ObjectHideFlags: 0

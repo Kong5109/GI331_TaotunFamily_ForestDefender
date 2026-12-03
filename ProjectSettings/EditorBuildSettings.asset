@@ -14,5 +14,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SandBox.unity
     guid: 996977d0a6f5aec48a761e72e28496ad
+  - enabled: 1
+    path: Assets/Scenes/Map1.unity
+    guid: 153477032d217654fb0623f449fde9cf
+  - enabled: 1
+    path: Assets/Scenes/Map2.unity
+    guid: 4e0786f4ff5596445ba8ec5a8e97b601
+  - enabled: 1
+    path: Assets/Scenes/Map3.unity
+    guid: 02f0ecf774c0825468f3fcbcc745fa0a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

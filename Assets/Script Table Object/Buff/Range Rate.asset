@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffSO
   <Icon>k__BackingField: {fileID: 21300000, guid: ac6e537753ac8af4f85644c163eb8c3f, type: 3}
   <Name>k__BackingField: Range Rate
-  <Cost>k__BackingField: 100
+  <Cost>k__BackingField: 180
   <Damage>k__BackingField: 0
-  <Range>k__BackingField: 10
+  <Range>k__BackingField: 15
   <Rate>k__BackingField: 25
   <CriRate>k__BackingField: 0
   <CriDmg>k__BackingField: 0

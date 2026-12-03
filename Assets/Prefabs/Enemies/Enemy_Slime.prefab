@@ -120,6 +120,7 @@ GameObject:
   - component: {fileID: 7936290589491123187}
   - component: {fileID: 5293207459591404314}
   - component: {fileID: 7045127165117489502}
+  - component: {fileID: 1972729148337037985}
   m_Layer: 0
   m_Name: Enemy_Slime
   m_TagString: Untagged
@@ -219,10 +220,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 892a0bcc85755b74ab8b231cde57e9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  <DefaultHP>k__BackingField: 45
+  <DefaultHP>k__BackingField: 112
   <DefaultArmor>k__BackingField: 0
   <Speed>k__BackingField: 1.35
   <Damage>k__BackingField: 8
+  <GoldReward>k__BackingField: 3
+  <DissolveDuration>k__BackingField: 0.45
 --- !u!114 &7045127165117489502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +240,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHitSfx
   <TargetEnemy>k__BackingField: {fileID: 5293207459591404314}
   <HitSfxId>k__BackingField: 21
+--- !u!114 &1972729148337037985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4161245762793948011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26cd237d44b79044cb3e9b10e0035dc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyJuiceFeedback
+  <TargetEnemy>k__BackingField: {fileID: 5293207459591404314}
+  <Duration>k__BackingField: 0.1
+  <HitSquashScale>k__BackingField: {x: 1.14, y: 0.86}
 --- !u!1 &4270219927194167734
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,7 +314,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 11cbd2198e814e740bba6693ccf534c5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
